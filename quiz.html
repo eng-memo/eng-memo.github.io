@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#125e63">
+<meta name="robots" content="noindex">
+<title>مدخل إلى الإدارة التربوية — اختبار</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23125e63'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16202b;
+  --ink-soft:#3d4b5c;
+  --muted:#6b7a8d;
+  --line:#e4e9f1;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --accent:#125e63;
+  --accent-soft:#e3f1f1;
+  --ok:#12805c;
+  --ok-soft:#e6f6ef;
+  --bad:#c33b4a;
+  --bad-soft:#fdecee;
+  --shadow:0 1px 2px rgba(22,32,43,.05), 0 8px 24px rgba(22,32,43,.06);
+  --radius:16px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,"Geeza Pro",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.9;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+}
+.bar-inner{
+  max-width:760px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+}
+.brand-kicker{
+  display:block;
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--muted);
+  text-transform:uppercase;
+  line-height:1.4;
+}
+.brand h1{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:-.2px;
+}
+.score{display:flex;gap:6px}
+.chip{
+  min-width:56px;
+  text-align:center;
+  padding:4px 8px 5px;
+  border-radius:11px;
+  background:#f4f6fa;
+  border:1px solid var(--line);
+  line-height:1.25;
+}
+.chip b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip span{display:block;font-size:10.5px;color:var(--muted)}
+.chip.ok{background:var(--ok-soft);border-color:#cdeadd}
+.chip.ok b{color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:#f6d3d7}
+.chip.bad b{color:var(--bad)}
+
+.progress{height:3px;background:#e9eef5;margin:8px -14px 0}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+/* ---------- layout ---------- */
+main{max-width:760px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom))}
+
+.hero{
+  background:linear-gradient(160deg,#125e63,#0c4247 70%);
+  color:#fff;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+.hero h2{margin:0 0 6px;font-size:19px;line-height:1.6;font-weight:700}
+.hero p{margin:0;font-size:13.5px;line-height:1.85;color:#d3e6e6}
+.hero .counts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero .counts span{
+  font-size:12px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.18);
+  padding:3px 10px;
+  border-radius:999px;
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:22px 2px 12px;
+}
+.section-head h3{margin:0;font-size:16.5px;font-weight:700}
+.section-head .rule{flex:1;height:1px;background:var(--line)}
+.section-head .tag{
+  font-size:11.5px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-radius:999px;
+  padding:2px 10px;
+  white-space:nowrap;
+}
+
+/* ---------- question card ---------- */
+.q{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 14px 12px;
+  margin-bottom:10px;
+}
+.q-head{display:flex;gap:10px;align-items:flex-start}
+.q-num{
+  flex:0 0 auto;
+  min-width:28px;
+  height:28px;
+  padding:0 6px;
+  border-radius:9px;
+  background:#eef2f8;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+  margin-top:4px;
+}
+.q.done .q-num{background:var(--accent-soft);color:var(--accent)}
+.q-text{margin:0;font-size:16px;line-height:1.95;color:var(--ink)}
+
+.opts{display:grid;gap:7px;margin-top:11px}
+.opt{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  text-align:right;
+  font:inherit;
+  font-size:15.5px;
+  line-height:1.7;
+  color:var(--ink);
+  background:#fbfcfe;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  min-height:46px;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, transform .08s;
+}
+.opt:active{transform:scale(.994)}
+.opt .opt-key{
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:#eef2f8;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.opt .opt-t{flex:1}
+.opt .opt-mark{
+  flex:0 0 auto;
+  font-size:15px;
+  font-weight:700;
+  opacity:0;
+  transition:opacity .15s;
+}
+
+.q.locked .opt{cursor:default}
+.opt.correct{
+  border-color:var(--ok);
+  background:var(--ok-soft);
+  color:#0b5c43;
+}
+.opt.correct .opt-key{background:#c9ecdc;color:#0b5c43}
+.opt.correct .opt-mark{opacity:1;color:var(--ok)}
+.opt.wrong{
+  border-color:var(--bad);
+  background:var(--bad-soft);
+  color:#8f2634;
+}
+.opt.wrong .opt-key{background:#f7cdd2;color:#8f2634}
+.opt.wrong .opt-mark{opacity:1;color:var(--bad)}
+.opt.muted{opacity:.55}
+
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{justify-content:center;font-weight:600}
+.opts.tf .opt .opt-t{flex:0 1 auto}
+
+.verdict{
+  margin-top:9px;
+  font-size:13.5px;
+  line-height:1.8;
+  border-radius:10px;
+  padding:0 10px;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .22s ease, opacity .22s ease, padding .22s ease;
+}
+.verdict.show{max-height:200px;opacity:1;padding:8px 10px}
+.verdict.good{background:var(--ok-soft);color:#0b5c43}
+.verdict.bad{background:var(--bad-soft);color:#8f2634}
+.verdict b{font-weight:700}
+
+/* ---------- final ---------- */
+.final-wrap{margin-top:22px}
+.btn-final{
+  width:100%;
+  font:inherit;
+  font-size:17px;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(160deg,#16696e,#0d4a4f);
+  border:0;
+  border-radius:15px;
+  padding:15px 16px;
+  min-height:54px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(13,74,79,.22);
+  transition:transform .08s, box-shadow .2s;
+}
+.btn-final:active{transform:scale(.995)}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0}
+
+.result{
+  display:none;
+  margin-top:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+.result.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.score-ring{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.ring{
+  flex:0 0 auto;
+  width:86px;
+  height:86px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.ring svg{position:absolute;inset:0;width:86px;height:86px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .ring-bg{stroke:#e9eef5}
+.ring .ring-fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring b{
+  position:relative;
+  font-size:20px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.ring b small{font-size:11px;color:var(--muted);font-weight:600}
+.score-ring .sum{font-size:14px;line-height:1.85;color:var(--ink-soft)}
+.score-ring .sum b{color:var(--ink)}
+.score-ring .sum .lvl{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.wrongs{margin-top:14px}
+.wrongs h4{margin:0 0 8px;font-size:14.5px}
+.wrong-item{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  background:#fbfcfe;
+}
+.wrong-item .wi-head{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.wrong-item .wi-num{
+  font-weight:700;
+  color:var(--bad);
+  background:var(--bad-soft);
+  border-radius:7px;
+  padding:0 7px;
+  font-variant-numeric:tabular-nums;
+}
+.wrong-item .wi-q{margin:5px 0 6px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.wrong-item .wi-line{font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.wrong-item .wi-line .yours{color:var(--bad)}
+.wrong-item .wi-line .right{color:var(--ok);font-weight:600}
+.empty-note{font-size:14px;color:var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px;line-height:1.8}
+
+.btn-restart{
+  width:100%;
+  margin-top:14px;
+  font:inherit;
+  font-size:15px;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid #cfe6e6;
+  border-radius:13px;
+  padding:12px;
+  cursor:pointer;
+}
+
+@media (min-width:600px){
+  body{font-size:18px}
+  .q-text{font-size:16.5px}
+  .opt{font-size:16px}
+  .hero{padding:22px 22px 24px}
+  .hero h2{font-size:21px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand">
+      <span class="brand-kicker">اختبار</span>
+      <h1>مدخل إلى الإدارة التربوية</h1>
+    </div>
+    <div class="score">
+      <div class="chip"><b id="s-answered">0</b><span>أجبت</span></div>
+      <div class="chip ok"><b id="s-correct">0</b><span>صحيح</span></div>
+      <div class="chip bad"><b id="s-wrong">0</b><span>خطأ</span></div>
+    </div>
+  </div>
+  <div class="progress"><i id="progress-fill"></i></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>مدخل إلى الإدارة التربوية</h2>
+    <p>كل أسئلة الشيت: اختيار من متعدد وصواب وخطأ بس، من غير الأسئلة المقالية. تختاري الإجابة ويظهرلك على طول صح ولا غلط، والصحيح يبان لو غلطت.</p>
+    <div class="counts">
+      <span id="hero-count-mcq"></span>
+      <span id="hero-count-tf"></span>
+      <span>الدرجة في الآخر</span>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h3>أولًا: اختيار من متعدد</h3>
+    <span class="rule"></span>
+    <span class="tag" id="tag-mcq"></span>
+  </div>
+  <section id="mcq-list" aria-label="أسئلة الاختيار من متعدد"></section>
+
+  <div class="section-head">
+    <h3>ثانيًا: صواب وخطأ</h3>
+    <span class="rule"></span>
+    <span class="tag" id="tag-tf"></span>
+  </div>
+  <section id="tf-list" aria-label="عبارات الصواب والخطأ"></section>
+
+  <div class="final-wrap">
+    <button class="btn-final" id="btn-final" type="button">صحّح الاختبار كله</button>
+    <p class="hint" id="final-hint">النتيجة تظهر في الآخر، وفيها الأسئلة اللي غلطت فيها.</p>
+    <div class="result" id="result"></div>
+  </div>
+</main>
+
+<script>
+window.__QUIZ__ = {
+"title": "مدخل إلى الإدارة التربوية",
+"subtitle": "اختبار الشيت — اختيار من متعدد وصواب وخطأ",
+"mcq": [
+{
+"n": 1,
+"q": "يتميز الاتصال الإداري داخل المؤسسات التعليمية بأنه عملية",
+"opts": [
+"ثابتة",
+"خطية",
+"ديناميكية",
+"وظيفية"
+],
+"a": 2
+},
+{
+"n": 2,
+"q": "تنسيق الجهود البشرية داخل المنظمة يقصد به:",
+"opts": [
+"التوجيه",
+"التنظيم",
+"الرقابة",
+"التخطيط"
+],
+"a": 1
+},
+{
+"n": 3,
+"q": "يشير مبدأ ........... إلى توافر هدف واحد يحدد إطار العمل في المنظمة",
+"opts": [
+"السلطة",
+"المسؤولية",
+"وحدة القيادة",
+"وحدة التوجه"
+],
+"a": 3
+},
+{
+"n": 4,
+"q": "تتصف الإدارة التعليمية بعدة خصائص منها:",
+"opts": [
+"فردية وإنسانية",
+"قيادية وفردية",
+"تكنولوجية واجتماعية",
+"فردية واجتماعية"
+],
+"a": 2
+},
+{
+"n": 5,
+"q": "تعتبر الإدارة علم يتطلب ......... للممارسة والتطبيق",
+"opts": [
+"مهارة وفن",
+"تنظيم وقت",
+"تنظيم وتخطيط",
+"مهارة وتنظيم"
+],
+"a": 0
+},
+{
+"n": 6,
+"q": "يجب أن تراعى الإدارة التعليمية نوعية ومستويات التلاميذ عند وضع",
+"opts": [
+"المناهج",
+"المباني",
+"التجهيزات",
+"العروض التقديمية"
+],
+"a": 0
+},
+{
+"n": 7,
+"q": "الإدارة التعليمية مهمة ........ يشترك فيها أغلب أفراد المجتمع الذي تؤثر فيه وتتأثر به وتسعى لفائدة الجماعة.",
+"opts": [
+"إنسانية",
+"قيادية",
+"اجتماعية",
+"تكنولوجية"
+],
+"a": 2
+},
+{
+"n": 8,
+"q": "يعتبر ......... عملية يتم بها نقل التوجيهات والمعلومات والأفكار من شخص لآخر:",
+"opts": [
+"التعاون",
+"المشاركة",
+"الاتصال",
+"الترابط"
+],
+"a": 2
+},
+{
+"n": 9,
+"q": "......... في السلوك الذي يقوم به الفرد حين يوجه نشاط جماعة نحو هدف مشترك",
+"opts": [
+"القيادة",
+"الخبرة",
+"الإدارة",
+"التخطيط"
+],
+"a": 0
+},
+{
+"n": 10,
+"q": "اتجاهات الدول وتشريعاتها وأجهزتها المختلفة من العوامل ......... المؤثرة في الإدارة التعليمية:",
+"opts": [
+"الاجتماعية",
+"الفكرية",
+"الطبيعية",
+"السياسية"
+],
+"a": 3
+},
+{
+"n": 11,
+"q": "الإدارة ......... فرع من الإدارة التعليمية وهي جزء من الإدارة التربوية",
+"opts": [
+"العامة",
+"المدرسية",
+"التكنولوجية",
+"التربوية"
+],
+"a": 1
+},
+{
+"n": 12,
+"q": "يشير مبدأ ......... إلى أهمية طاعة الأوامر واحترام أنظمة العمل وتطبيق نظام التأديب.",
+"opts": [
+"الانضباط",
+"تقسيم العمل",
+"المصلحة العامة",
+"وحدة التوجيه"
+],
+"a": 0
+},
+{
+"n": 13,
+"q": "يشير مبدأ ......... إلى ضرورة تقديم المصلحة العامة على المصلحة الفردية والخاصة.",
+"opts": [
+"وحدة التوجيه",
+"تقسيم العمل",
+"وحدة القيادة",
+"المصلحة العامة"
+],
+"a": 3
+},
+{
+"n": 14,
+"q": "التخطيط ......... يتناول وضع الخطط المالية وكل ما يتعلق بإيرادات المنظمة",
+"opts": [
+"البشري",
+"المالي",
+"التنظيمي",
+"التطويري"
+],
+"a": 1
+},
+{
+"n": 15,
+"q": "يعني مبدأ ........ ضرورة أن يلتقي المرؤوس التعليمات والأوامر من رئيس واحد",
+"opts": [
+"تقسيم العمل",
+"وحدة التوجيه",
+"وحدة القيادة",
+"التمكين"
+],
+"a": 2
+},
+{
+"n": 16,
+"q": "تمت ......... بطريقة دورية منتظمة بين العامل والمشرف بهدف تقييم مبادئ القوة والضعف",
+"opts": [
+"الاجتماعات الفردية",
+"التنسيق",
+"الاجتماعات الجماعية",
+"القيادة"
+],
+"a": 0
+},
+{
+"n": 17,
+"q": "يستخدم العاملون في مجال الإدارة التعليمية ....... في الاتصال أكثر من أي شكل آخر من أشكال الاتصال.",
+"opts": [
+"التقارير",
+"المقابلات",
+"اللجان التربوية",
+"المجالس التعليمية"
+],
+"a": 1
+},
+{
+"n": 18,
+"q": "يتناول التخطيط ......... وضع الخطط المتعلقة بالتغيير وإدخال التحسينات",
+"opts": [
+"طويل المدى",
+"البشري",
+"التنظيمي",
+"التطويري"
+],
+"a": 3
+},
+{
+"n": 19,
+"q": "يمثل التنظيم المدرسي والقيود المتعلقة بالسن والإلزام والحضور العوامل ...........",
+"opts": [
+"الطبيعية والجغرافية",
+"السياسية",
+"الاجتماعية",
+"الثقافية"
+],
+"a": 0
+},
+{
+"n": 20,
+"q": "تتعلق المهارات ..... لدى رجل الإدارة التعليمية بمدى كفاءته في ابتكار الأفكار والإحساس بالمشكلات والتقنن في الحلول والتوصل إلى الآراء.",
+"opts": [
+"الفنية",
+"الإبداعية",
+"التصورية",
+"الإنسانية"
+],
+"a": 2
+},
+{
+"n": 21,
+"q": "أي مما يلي يعتبر من أهم وظائف الإدارة؟",
+"opts": [
+"التخطيط",
+"التنظيم",
+"القيادة",
+"كل ما سبق"
+],
+"a": 3
+},
+{
+"n": 22,
+"q": "الأموال الثابتة والمنقولة يقصد بها:",
+"opts": [
+"الطبيعة",
+"رأس المال",
+"التنظيم والإدارة",
+"العمل"
+],
+"a": 1
+},
+{
+"n": 23,
+"q": "القوى البشرية يقصد بها:",
+"opts": [
+"الطبيعة",
+"رأس المال",
+"التنظيم والإدارة",
+"العمل"
+],
+"a": 3
+},
+{
+"n": 24,
+"q": "يشير مفهوم ........... إلى خلاصة ما جاء به العلم وامتاز به الفن واطوت عليه المهنة.",
+"opts": [
+"الثقافة",
+"الإدارة",
+"التربية",
+"الحضارة"
+],
+"a": 1
+},
+{
+"n": 25,
+"q": "يعتبر التنظيم أحد عمليات الإدارة ويطلق على التنظيم ........... بالتنظيم العسكري.",
+"opts": [
+"الوظيفي",
+"الرسمي",
+"التنازلي",
+"الاستشاري"
+],
+"a": 2
+},
+{
+"n": 26,
+"q": "السلوك الذي يقوم به الفرد لتوجيه نشاط جماعة نحو هدف مشترك هو ...........",
+"opts": [
+"التخطيط",
+"القيادة",
+"الإدارة",
+"التنظيم"
+],
+"a": 1
+},
+{
+"n": 27,
+"q": "يُعد أول من استخدم الطريقة العلمية للبحث في مجال الإدارة ...........",
+"opts": [
+"تايلور",
+"ماكجريجو",
+"جون دوي",
+"لوثر"
+],
+"a": 0
+},
+{
+"n": 28,
+"q": "يشكل التحكم بالطريقة التي يفكر ويعمل بها أفراد المنظمة بشكل غير مباشر",
+"opts": [
+"الأداء العالي",
+"المتدرس",
+"المسار الحديدي",
+"التسويق"
+],
+"a": 2
+},
+{
+"n": 29,
+"q": "يصنف الاتصال الإداري حسب التنظيم إلى ...........",
+"opts": [
+"صاعد وهابط",
+"رسمي وغير رسمي",
+"كتابي وشفهي",
+"لفظي وغير لفظي"
+],
+"a": 1
+},
+{
+"n": 30,
+"q": "تنسيق الجهود البشرية داخل المنظمة يقصد به ...........",
+"opts": [
+"التنظيم",
+"التوجيه",
+"الرقابة",
+"التخطيط"
+],
+"a": 0
+},
+{
+"n": 31,
+"q": "تعتبر العلاقة بين الإدارة المدرسية والإدارة التعليمية هي علاقة ...........",
+"opts": [
+"العام بالخاص",
+"الخاص بالعام",
+"الكل بالجزء",
+"الأصل بالفروع"
+],
+"a": 1
+},
+{
+"n": 32,
+"q": "الإدارة التعليمية كمسئولية جماعية تشمل على الجانبين ...........",
+"opts": [
+"الديني والسياسي",
+"المعنوي والمادي",
+"الثقافي والاجتماعي",
+"العلمي والأدبي"
+],
+"a": 1
+},
+{
+"n": 33,
+"q": "مبادئ عملية الإدارة",
+"opts": [
+"وحدة التوجيه",
+"المكافآت",
+"المركزية",
+"كل ما سبق"
+],
+"a": 3
+},
+{
+"n": 34,
+"q": "الاعتبارات التي ينبغي أن يراعيها رجل الإدارة في نوع الأسلوب القيادي",
+"opts": [
+"عامل السن",
+"عامل الجنس",
+"عامل الخبرة",
+"كل ما سبق"
+],
+"a": 3
+},
+{
+"n": 35,
+"q": "يعتبر ......... أحد وظائف الإدارة ويتطلب وضع برامج مناسبة لتحقيق أهداف معينة.",
+"opts": [
+"التخطيط",
+"التنظيم",
+"الرقابة",
+"التوجيه"
+],
+"a": 0
+},
+{
+"n": 36,
+"q": "يعتبر الاتصال الإداري نشاطاً ..",
+"opts": [
+"اجتماعياً",
+"إدارياً",
+"إنسانياً",
+"جميع ما سبق"
+],
+"a": 3
+},
+{
+"n": 37,
+"q": "هي من الوسائط الإدارية الهامة التي تقوم بدور كبير في نقل المعارف والأفكار والمعلومات إلى المستويات الإدارية الأعلى، هي ...",
+"opts": [
+"التقارير",
+"المجالس التعليمية",
+"الاجتماعات المدرسية",
+"اللجان المدرسية"
+],
+"a": 0
+},
+{
+"n": 38,
+"q": "كل مما يلي يعتبر من القصور في مهارات الاتصال ما عدا ................",
+"opts": [
+"التفكير",
+"الملاحظة",
+"الاستماع",
+"الدقة"
+],
+"a": 3
+},
+{
+"n": 39,
+"q": "المعوقات الناشئة عن ........... تحدث نتيجة اختلاف معاني الكلمات واختلاف لغة التخاطب من دولة إلى أخرى.",
+"opts": [
+"استخدام وسائل اتصال",
+"حواجز لغوية",
+"عدم وجود سياسة",
+"غير ذلك"
+],
+"a": 1
+},
+{
+"n": 40,
+"q": "لخص لاسويل عناصر عملية الاتصال في ......... أسئلة.",
+"opts": [
+"ثلاثة",
+"أربعة",
+"خمسة",
+"ستة"
+],
+"a": 2
+}
+],
+"tf": [
+{
+"n": 1,
+"s": "يهتم المنظور الكيفي للذكاء بكم الاستجابة التي تصدر عن الفرد.",
+"a": false,
+"fix": "كمي"
+},
+{
+"n": 2,
+"s": "كلما زاد عدد المستويات التنظيمية زادت درجة المركزية الإدارية.",
+"a": true
+},
+{
+"n": 3,
+"s": "تهتم نظرية ليكرات بالممارسات الإدارية للمؤسسة.",
+"a": false,
+"fix": "الكلاسيكية"
+},
+{
+"n": 4,
+"s": "يشير مبدأ وحدة القيادة إلى تقسيم العمل الإداري حسب التخصص.",
+"a": false,
+"fix": "تقسيم العمل"
+},
+{
+"n": 5,
+"s": "تقوم الإدارة الديموقراطية على الاستبداد بالرأي دون نقاش.",
+"a": false,
+"fix": "التسلطية"
+},
+{
+"n": 6,
+"s": "تعد التقارير والمقابلة والمجالس التعليمية من وسائط التنظيم داخل المؤسسة التعليمية.",
+"a": false,
+"fix": "الاتصال الإداري"
+},
+{
+"n": 7,
+"s": "تعتبر العلاقة بين الإدارة التعليمية والإدارة المدرسية هي علاقة الخاص بالعام.",
+"a": false,
+"fix": "عام بالخاص"
+},
+{
+"n": 8,
+"s": "تدل كلمة (Management) على البعد الاقتصادي للإدارة.",
+"a": false,
+"fix": "اجتماعي"
+},
+{
+"n": 9,
+"s": "الإدارة عملية ديناميكية متتابعة ومتداخلة.",
+"a": true
+},
+{
+"n": 10,
+"s": "تميز الإدارة بالطابع الإنساني.",
+"a": true
+},
+{
+"n": 11,
+"s": "يعد المال هو العنصر الفعال في النشاط الإداري.",
+"a": false,
+"fix": "العنصر البشري"
+},
+{
+"n": 12,
+"s": "تخضع الإدارة لقوانين العلم كما تخضع لها الهندسة والجبر.",
+"a": false,
+"fix": "لا تخضع"
+},
+{
+"n": 13,
+"s": "من السهولة أن تدير الإنسان بالإنسان.",
+"a": false,
+"fix": "صعب"
+},
+{
+"n": 14,
+"s": "الطبيعة ورأس المال من عناصر الإنتاج التقليدي.",
+"a": true
+},
+{
+"n": 15,
+"s": "التكنولوجيا هي أعظم الموارد المتاحة بالدول النامية.",
+"a": false,
+"fix": "الإدارة"
+},
+{
+"n": 16,
+"s": "من أهمية الإشراف توجيه وتعليم العامل بما يجعله أكثر احتياجًا للإشراف في المستقبل.",
+"a": false,
+"fix": "أقل"
+},
+{
+"n": 17,
+"s": "تختلف وسائل التنسيق في المنظمات باختلاف طبيعة المنظمة والإمكانيات المتاحة.",
+"a": true
+},
+{
+"n": 18,
+"s": "يعتبر التخطيط الإداري عملية تنظيمية توافقية بعيدة عن التلقائية والارتجال.",
+"a": true
+},
+{
+"n": 19,
+"s": "مبدأ المصلحة العامة يشير إلى أهمية إطاعة الأوامر، واحترام أنظمة العمل، وتطبيق نظام التأديب.",
+"a": false,
+"fix": "الانضباط"
+},
+{
+"n": 20,
+"s": "سياسة الباب المفتوح تتيح لأي موظف تقديم شكوى للإدارة العليا مباشرة.",
+"a": true
+},
+{
+"n": 21,
+"s": "يعتبر التنسيق الإداري Co-ordination أهم عناصر العملية الإدارية.",
+"a": false,
+"fix": "التخطيط"
+},
+{
+"n": 22,
+"s": "ينقسم التنظيم الإداري من حيث النطاق لتنظيم استراتيجي وآخر تكتيكي.",
+"a": false,
+"fix": "التخطيط"
+},
+{
+"n": 23,
+"s": "تشير إدارة الجودة الشاملة إلى تفرد شخصية المؤسسة التعليمية.",
+"a": false,
+"fix": "تعاون الأفراد"
+},
+{
+"n": 24,
+"s": "هدف مبدأ وحدة القيادة إلى تقسيم العمل الإداري حسب التخصص.",
+"a": false,
+"fix": "الأداء العالي"
+},
+{
+"n": 25,
+"s": "تعتبر الإدارة التربوية علم يحتاج لفن يثقله دون الحاجة للخبرة والتدريب.",
+"a": false,
+"fix": "تقسيم العمل"
+},
+{
+"n": 26,
+"s": "تهتم نظرية ليكرات بالممارسات الإدارية للمؤسسة.",
+"a": false,
+"fix": "الكلاسيكية"
+},
+{
+"n": 27,
+"s": "تسعى المدرسة الكلاسيكية لاستخدام الطريقة العلمية للبحث في مجال الإدارة.",
+"a": true
+},
+{
+"n": 28,
+"s": "تكمن أهمية مبدأ وحدة الأمر لوجود مشرف واحد لمجموعات العمل الإدارية.",
+"a": false,
+"fix": "وحدة التوجيه"
+},
+{
+"n": 29,
+"s": "تفترض نظرية الإدارة Y أن القيادة قائمة على أوتوقراطية السلطة.",
+"a": false
+},
+{
+"n": 30,
+"s": "يعد التقويم الإداري عملية مستمرة يمكن أن تؤدي إلى تعديل في الخطة أو جزء منها.",
+"a": false,
+"fix": "المتابعة"
+},
+{
+"n": 31,
+"s": "التخطيط الاداري عملية تنظيمية توافقية بعيدة عن التلقائية والارتجال.",
+"a": true
+},
+{
+"n": 32,
+"s": "التنظيم هو التدبير المسبق حول كافة عناصر العملية الإدارية.",
+"a": false,
+"fix": "التخطيط"
+},
+{
+"n": 33,
+"s": "التخطيط هو تحديد الأهداف التي يسعى المشروع أو التنظيم إلى تحقيقها.",
+"a": true
+},
+{
+"n": 34,
+"s": "ثاني عنصر من عناصر التخطيط الاداري هو تحديد الأهداف.",
+"a": false,
+"fix": "أول"
+},
+{
+"n": 35,
+"s": "تعتبر خطوة تحديد الأهداف حجر الزاوية في العملية التخطيطية.",
+"a": true
+},
+{
+"n": 36,
+"s": "تأتي مرحلة حصر الامكانيات وتحديد الوسائل بعد تحديد الهدف.",
+"a": true
+},
+{
+"n": 37,
+"s": "الخطوة الثالثة من خطوات التخطيط الاداري هي عملية تحديد الأولويات.",
+"a": true
+},
+{
+"n": 38,
+"s": "الخطوة الرابعة من خطوات التخطيط الاداري في تحديد الفترة الزمنية.",
+"a": true
+},
+{
+"n": 39,
+"s": "لا تقترن كل خطة بفترة زمنية محددة لتنفيذها.",
+"a": false
+},
+{
+"n": 40,
+"s": "استقر الرأي العام على تقسيم المادة الزمني للخطة إلى نوعين.",
+"a": false,
+"fix": "ثلاثة أنواع: طويل - متوسط - قصير المدى"
+},
+{
+"n": 41,
+"s": "تتدرج السلطة حسب الهرم الإداري.",
+"a": true
+},
+{
+"n": 42,
+"s": "التمثيل يعني تملك القائد الزمام الموقف.",
+"a": false,
+"fix": "المبادأة"
+},
+{
+"n": 43,
+"s": "العضوية اختلاط الفرد بأعضاء الجماعة.",
+"a": true
+},
+{
+"n": 44,
+"s": "التنظيم تحديد سلوك الافراد او الجماعة في اتخاذ القرارات او التعبير عن الرأي.",
+"a": true
+},
+{
+"n": 45,
+"s": "الاتصال تبادل المعلومات بين الفرد وبين اعضاء الجماعة.",
+"a": true
+},
+{
+"n": 46,
+"s": "الانتاج تحديد مستويات الجهد والانجاز.",
+"a": true
+},
+{
+"n": 47,
+"s": "المدير يقوم بدون رئيس في رسم السياسة وفي تنفيذ هذه السياسة.",
+"a": false
+},
+{
+"n": 48,
+"s": "القيادة تعني الثبات.",
+"a": false,
+"fix": "عملية ديناميكية حية"
+},
+{
+"n": 49,
+"s": "رجل الادارة يحافظ على الوضع الراهن وليس له دور في تغيره.",
+"a": true
+},
+{
+"n": 50,
+"s": "القائد داعيه للتغيير ومطلوب منه أن يحدث تغيرات في البناء والتنظيم.",
+"a": true
+},
+{
+"n": 51,
+"s": "ليس من الضروري ان يكون كل اداري قائد حتى ولو كان في نفس القيادة بالفعل.",
+"a": true
+},
+{
+"n": 52,
+"s": "القيادة عملية جامدة.",
+"a": false,
+"fix": "عملية ديناميكية حية"
+},
+{
+"n": 53,
+"s": "القيادة عملية ديناميكية حية.",
+"a": true
+},
+{
+"n": 54,
+"s": "يعتبر التعلم العام الركيزة الأولى في التعليم.",
+"a": true
+},
+{
+"n": 55,
+"s": "ينظر الي المدرسة بانها مبنى او معدات.",
+"a": false,
+"fix": "النظرة للمدرسة ليست كمبنى أو معدات، وإنما هي كإدارة"
+},
+{
+"n": 56,
+"s": "ميدان الادارة التعليمية يعتبر من ميادين الدراسات الحديثة وليدة القرن العشرين.",
+"a": true
+},
+{
+"n": 57,
+"s": "يسهل فصل الإدارة عن التعليم.",
+"a": false,
+"fix": "يصعب بل يستحيل"
+},
+{
+"n": 58,
+"s": "قوة التعليم تكمن في المادة التعليمية نفسها ولا تمكن في ادارته.",
+"a": false,
+"fix": "اعكس المعنى"
+},
+{
+"n": 59,
+"s": "الإدارة التعليمية هي أوسع الفروع بالنسبة لفروع الإدارة العامة.",
+"a": true
+},
+{
+"n": 60,
+"s": "التمدن أو العمران هو محاولة سكان الريف التعايش بما يماثل حياة المدن.",
+"a": true
+}
+]
+};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.__QUIZ__;
+  var TOTAL = DATA.mcq.length + DATA.tf.length;
+
+  function ar(n) {
+    return String(n);
+  }
+
+  var elAnswered = document.getElementById("s-answered");
+  var elCorrect = document.getElementById("s-correct");
+  var elWrong = document.getElementById("s-wrong");
+  var elFill = document.getElementById("progress-fill");
+  var mcqWrap = document.getElementById("mcq-list");
+  var tfWrap = document.getElementById("tf-list");
+  var btnFinal = document.getElementById("btn-final");
+  var resultBox = document.getElementById("result");
+  var hintEl = document.getElementById("final-hint");
+
+  var stats = { answered: 0, correct: 0, wrong: 0 };
+  var mcqState = [];
+  var tfState = [];
+
+  function refreshStats() {
+    elAnswered.textContent = ar(stats.answered);
+    elCorrect.textContent = ar(stats.correct);
+    elWrong.textContent = ar(stats.wrong);
+    elFill.style.width = (stats.answered / TOTAL) * 100 + "%";
+    if (stats.answered >= TOTAL) {
+      hintEl.textContent = "جاوبت على كل الأسئلة — اضغط الزرار تشوف نتيجتك.";
+    }
+  }
+
+  function makeCard(number, text) {
+    var art = document.createElement("article");
+    art.className = "q";
+
+    var head = document.createElement("div");
+    head.className = "q-head";
+
+    var num = document.createElement("span");
+    num.className = "q-num";
+    num.textContent = ar(number);
+
+    var p = document.createElement("p");
+    p.className = "q-text";
+    p.textContent = text;
+
+    head.appendChild(num);
+    head.appendChild(p);
+    art.appendChild(head);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    art.appendChild(opts);
+
+    var verdict = document.createElement("div");
+    verdict.className = "verdict";
+    verdict.setAttribute("aria-live", "polite");
+    art.appendChild(verdict);
+
+    return { art: art, opts: opts, verdict: verdict };
+  }
+
+  function optionButton(keyText, label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+
+    var key = document.createElement("span");
+    key.className = "opt-key";
+    key.textContent = keyText;
+
+    var t = document.createElement("span");
+    t.className = "opt-t";
+    t.textContent = label;
+
+    var mark = document.createElement("span");
+    mark.className = "opt-mark";
+    mark.setAttribute("aria-hidden", "true");
+
+    b.appendChild(key);
+    b.appendChild(t);
+    b.appendChild(mark);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function markAnswered(state) {
+    stats.answered += 1;
+    if (state.ok) stats.correct += 1;
+    else stats.wrong += 1;
+    refreshStats();
+  }
+
+  /* ---------------- multiple choice ---------------- */
+
+  function buildMcq() {
+    mcqWrap.innerHTML = "";
+    mcqState = [];
+
+    DATA.mcq.forEach(function (item) {
+      var st = { item: item, answered: false, ok: false, picked: -1, el: null };
+      var card = makeCard(item.n, item.q);
+      st.el = card;
+
+      var buttons = item.opts.map(function (label, i) {
+        return optionButton(ar(i + 1), label, function () {
+          if (st.answered) return;
+          st.answered = true;
+          st.picked = i;
+          st.ok = i === item.a;
+
+          buttons.forEach(function (b, j) {
+            b.classList.add("muted");
+            b.disabled = true;
+            if (j === item.a) {
+              b.classList.remove("muted");
+              b.classList.add("correct");
+              b.querySelector(".opt-mark").textContent = "✓";
+            }
+            if (j === i && !st.ok) {
+              b.classList.remove("muted");
+              b.classList.add("wrong");
+              b.querySelector(".opt-mark").textContent = "✕";
+            }
+          });
+          card.art.classList.add("locked", "done");
+
+          if (st.ok) {
+            card.verdict.className = "verdict good show";
+            card.verdict.textContent = "إجابة صحيحة ✓";
+          } else {
+            card.verdict.className = "verdict bad show";
+            card.verdict.textContent =
+              "إجابة خاطئة — الصحيح: " + ar(item.a + 1) + ". " + item.opts[item.a];
+          }
+          markAnswered(st);
+        });
+      });
+
+      buttons.forEach(function (b) { card.opts.appendChild(b); });
+      mcqWrap.appendChild(card.art);
+      mcqState.push(st);
+    });
+  }
+
+  /* ---------------- true / false ---------------- */
+
+  function buildTf() {
+    tfWrap.innerHTML = "";
+    tfState = [];
+
+    DATA.tf.forEach(function (item) {
+      var st = { item: item, answered: false, ok: false, picked: null, el: null };
+      var card = makeCard(item.n, item.s);
+      st.el = card;
+      card.opts.classList.add("tf");
+
+      var labels = [{ v: true, t: "صح" }, { v: false, t: "غلط" }];
+      var buttons = labels.map(function (o) {
+        return optionButton("", o.t, function () {
+          if (st.answered) return;
+          st.answered = true;
+          st.picked = o.v;
+          st.ok = o.v === item.a;
+
+          buttons.forEach(function (b, j) {
+            b.classList.add("muted");
+            b.disabled = true;
+            if (labels[j].v === item.a) {
+              b.classList.remove("muted");
+              b.classList.add("correct");
+              b.querySelector(".opt-mark").textContent = "✓";
+            }
+            if (labels[j].v === o.v && !st.ok) {
+              b.classList.remove("muted");
+              b.classList.add("wrong");
+              b.querySelector(".opt-mark").textContent = "✕";
+            }
+          });
+          card.art.classList.add("locked", "done");
+
+          var right = item.a ? "صح" : "غلط";
+          if (st.ok) {
+            card.verdict.className = "verdict good show";
+            card.verdict.textContent = "إجابة صحيحة ✓";
+          } else {
+            card.verdict.className = "verdict bad show";
+            var msg = "إجابة خاطئة — الصح: " + right + ".";
+            if (item.fix) msg += " التصحيح: " + item.fix + ".";
+            card.verdict.textContent = msg;
+          }
+          markAnswered(st);
+        });
+      });
+
+      /* drop the empty key badge for the two-word buttons */
+      buttons.forEach(function (b) {
+        var k = b.querySelector(".opt-key");
+        if (k) k.remove();
+        card.opts.appendChild(b);
+      });
+
+      tfWrap.appendChild(card.art);
+      tfState.push(st);
+    });
+  }
+
+  /* ---------------- final report ---------------- */
+
+  function buildReport() {
+    var wrongMcq = mcqState.filter(function (s) { return s.answered && !s.ok; });
+    var wrongTf = tfState.filter(function (s) { return s.answered && !s.ok; });
+    var unansweredMcq = mcqState.filter(function (s) { return !s.answered; });
+    var unansweredTf = tfState.filter(function (s) { return !s.answered; });
+    var unanswered = unansweredMcq.length + unansweredTf.length;
+    var wrongTotal = stats.wrong;
+    var percent = Math.round((stats.correct / TOTAL) * 100);
+
+    var level = "محتاجة مراجعة";
+    if (percent >= 90) level = "ممتاز";
+    else if (percent >= 80) level = "جيد جدًا";
+    else if (percent >= 70) level = "جيد";
+    else if (percent >= 60) level = "مقبول";
+
+    var html = "";
+
+    var C = 2 * Math.PI * 42;
+    var offset = C * (1 - percent / 100);
+    html += '<div class="score-ring">';
+    html += '<div class="ring">';
+    html += '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    html += '<circle class="ring-bg" cx="50" cy="50" r="42"></circle>';
+    html += '<circle class="ring-fg" cx="50" cy="50" r="42" style="stroke-dasharray:' + C.toFixed(1) + ";stroke-dashoffset:" + offset.toFixed(1) + '"></circle>';
+    html += "</svg>";
+    html += "<b>" + ar(percent) + "<small>%</small></b></div>";
+    html += '<div class="sum">';
+    html += "<b>" + ar(stats.correct) + "</b> إجابة صحيحة من <b>" + ar(TOTAL) + "</b>";
+    html += "<br>خطأ: " + ar(wrongTotal) + " · لسه مجاوبتش: " + ar(unanswered);
+    html += '<span class="lvl">التقدير: ' + level + "</span>";
+    html += "</div></div>";
+
+    if (wrongTotal === 0 && unanswered === 0) {
+      html += '<div class="empty-note">مفيش ولا غلطة. الشيت كله صح 👌</div>';
+    } else {
+      if (wrongTotal > 0) {
+        html += '<div class="wrongs"><h4>الأسئلة اللي غلطت فيها (' + ar(wrongTotal) + ")</h4>";
+
+        if (wrongMcq.length) {
+          html += '<div class="section-head" style="margin:4px 0 8px"><h3 style="font-size:13.5px">اختيار من متعدد</h3><span class="rule"></span></div>';
+          wrongMcq.forEach(function (s) {
+            var it = s.item;
+            html += '<div class="wrong-item">';
+            html += '<div class="wi-head"><span class="wi-num">' + ar(it.n) + "</span> اختيار من متعدد</div>";
+            html += '<p class="wi-q">' + esc(it.q) + "</p>";
+            html += '<div class="wi-line">إجابتك: <span class="yours">' + ar(s.picked + 1) + ". " + esc(it.opts[s.picked]) + "</span></div>";
+            html += '<div class="wi-line">الصحيح: <span class="right">' + ar(it.a + 1) + ". " + esc(it.opts[it.a]) + "</span></div>";
+            html += "</div>";
+          });
+        }
+
+        if (wrongTf.length) {
+          html += '<div class="section-head" style="margin:10px 0 8px"><h3 style="font-size:13.5px">صواب وخطأ</h3><span class="rule"></span></div>';
+          wrongTf.forEach(function (s) {
+            var it = s.item;
+            html += '<div class="wrong-item">';
+            html += '<div class="wi-head"><span class="wi-num">' + ar(it.n) + "</span> صواب وخطأ</div>";
+            html += '<p class="wi-q">' + esc(it.s) + "</p>";
+            html += '<div class="wi-line">إجابتك: <span class="yours">' + (s.picked ? "صح" : "غلط") + "</span></div>";
+            html += '<div class="wi-line">الصحيح: <span class="right">' + (it.a ? "صح" : "غلط") + "</span>";
+            if (it.fix) html += ' · التصحيح: <span class="right">' + esc(it.fix) + "</span>";
+            html += "</div></div>";
+          });
+        }
+
+        html += "</div>";
+      }
+
+      if (unanswered > 0) {
+        html += '<div class="wrongs"><h4>أسئلة لسه مجاوبتش عليها (' + ar(unanswered) + ")</h4>";
+        if (unansweredMcq.length) {
+          html += '<p class="wi-line" style="font-size:13.5px;line-height:1.9">اختيار من متعدد: ' +
+            ranges(unansweredMcq.map(function (s) { return s.item.n; })) + "</p>";
+        }
+        if (unansweredTf.length) {
+          html += '<p class="wi-line" style="font-size:13.5px;line-height:1.9">صواب وخطأ: ' +
+            ranges(unansweredTf.map(function (s) { return s.item.n; })) + "</p>";
+        }
+        html += "</div>";
+      }
+    }
+
+    html += '<button type="button" class="btn-restart" id="btn-restart">أعد الاختبار من الأول</button>';
+
+    resultBox.innerHTML = html;
+    resultBox.classList.add("show");
+    document.getElementById("btn-restart").addEventListener("click", restart);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function ranges(nums) {
+    var list = nums.slice().sort(function (a, b) { return a - b; });
+    var out = [];
+    var i = 0;
+    while (i < list.length) {
+      var j = i;
+      while (j + 1 < list.length && list[j + 1] === list[j] + 1) j++;
+      if (j - i >= 2) out.push(list[i] + " - " + list[j]);
+      else for (var k = i; k <= j; k++) out.push(String(list[k]));
+      i = j + 1;
+    }
+    return out.join("، ");
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function restart() {
+    stats = { answered: 0, correct: 0, wrong: 0 };
+    resultBox.classList.remove("show");
+    resultBox.innerHTML = "";
+    hintEl.textContent = "النتيجة تظهر في الآخر، وفيها الأسئلة اللي غلطت فيها.";
+    buildMcq();
+    buildTf();
+    refreshStats();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------------- start ---------------- */
+  document.getElementById("hero-count-mcq").textContent = ar(DATA.mcq.length) + " سؤال";
+  document.getElementById("hero-count-tf").textContent = ar(DATA.tf.length) + " عبارة";
+  document.getElementById("tag-mcq").textContent = ar(DATA.mcq.length) + " سؤال";
+  document.getElementById("tag-tf").textContent = ar(DATA.tf.length) + " عبارة";
+
+  buildMcq();
+  buildTf();
+  refreshStats();
+  btnFinal.addEventListener("click", buildReport);
+})();
+
+</script>
+</body>
+</html>
