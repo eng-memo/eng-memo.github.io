@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA — Objects for the desk</title>
+<meta name="description" content="NOVA — a small collection of audio, light and desk objects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --ink-soft:#5b5b57;
+    --paper:#f5f3ee;
+    --card:#ffffff;
+    --line:#e2dfd7;
+    --accent:#2f4bff;
+    --accent-ink:#ffffff;
+    --radius:18px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:24px;letter-spacing:.14em}
+  .brand svg{width:22px;height:22px}
+  .nav{display:flex;gap:34px;font-size:14px;color:var(--ink-soft)}
+  .nav a{position:relative;padding:4px 0}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ink);transition:right .35s var(--ease)}
+  .nav a:hover::after{right:0}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:100px;padding:9px 16px;font-size:14px;transition:border-color .25s,transform .25s}
+  .cart-btn:hover{border-color:#c9c4b8;transform:translateY(-1px)}
+  .badge{min-width:20px;height:20px;border-radius:100px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px;transition:transform .3s var(--ease)}
+  .badge.pop{transform:scale(1.28)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 22px}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(44px,6.2vw,84px);line-height:.98;letter-spacing:-.02em;margin:0}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero p{max-width:40ch;margin:26px 0 0;color:var(--ink-soft)}
+  .hero-art{aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:linear-gradient(150deg,#e9e6ff,#dfe3ff 45%,#f0ece2);position:relative}
+  .hero-art svg{width:100%;height:100%;display:block}
+  .spin{transform-origin:200px 200px;animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0 18px;border-top:1px solid var(--line);margin-top:20px}
+  .chips{display:flex;gap:6px;background:#eae7de;padding:5px;border-radius:100px}
+  .chip{padding:8px 18px;border-radius:100px;font-size:14px;color:var(--ink-soft);transition:color .25s}
+  .chip[aria-selected="true"]{color:var(--ink)}
+  .chip:hover{color:var(--ink)}
+  .count{font-size:13px;color:var(--ink-soft)}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .4s var(--ease),border-color .4s}
+  .card:hover{box-shadow:0 18px 40px -22px rgba(20,20,20,.35);border-color:#d6d1c6}
+  .thumb{aspect-ratio:4/3;overflow:hidden;position:relative}
+  .thumb svg{width:100%;height:100%;display:block;transition:transform .7s var(--ease)}
+  .card:hover .thumb svg{transform:scale(1.05)}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .name{font-size:15px;font-weight:500}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .price{font-family:Fraunces,Georgia,serif;font-size:18px}
+  .add{border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:13px;transition:background .25s,color .25s,border-color .25s}
+  .add:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .add:active{transform:scale(.97)}
+  .add.done{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- cart ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(20,20,20,.34);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:60}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
+  .drawer.on{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .drawer-head h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;margin:0}
+  .close{width:34px;height:34px;border-radius:100px;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s}
+  .close:hover{background:#eae7de}
+  .items{flex:1;overflow:auto;padding:8px 24px}
+  .item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);animation:in .35s var(--ease)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .item .pic{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .item .pic svg{width:100%;height:100%;display:block}
+  .item h3{font-size:14px;font-weight:500;margin:0 0 2px}
+  .item .p{font-size:13px;color:var(--ink-soft)}
+  .qty{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:3px}
+  .qty button{width:24px;height:24px;border-radius:100px;display:grid;place-items:center;font-size:15px;line-height:1;transition:background .2s}
+  .qty button:hover{background:#eae7de}
+  .qty span{min-width:16px;text-align:center;font-size:13px}
+  .empty{padding:60px 0;text-align:center;color:var(--ink-soft);font-size:14px}
+  .drawer-foot{padding:20px 24px 26px;border-top:1px solid var(--line);background:#efece4}
+  .sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .sub strong{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:400}
+  .note{font-size:12px;color:var(--ink-soft);margin:0 0 16px}
+  .checkout{width:100%;background:var(--ink);color:#fff;border-radius:100px;padding:15px;font-size:15px;font-weight:500;transition:background .25s,transform .2s}
+  .checkout:hover{background:#000}
+  .checkout:active{transform:scale(.99)}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,26px);background:var(--ink);color:#fff;font-size:14px;padding:12px 22px;border-radius:100px;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);z-index:90}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+
+  @media (max-width:940px){
+    .hero{grid-template-columns:1fr;padding-top:44px}
+    .hero-art{order:-1;max-width:420px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .nav{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .filters{flex-direction:column;align-items:flex-start;gap:12px}
+    .chips{width:100%;justify-content:space-between}
+    .chip{padding:8px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#2f4bff"/></svg>
+      NOVA
+    </a>
+    <nav class="nav">
+      <a href="#shop">Shop</a>
+      <a href="#shop">Collections</a>
+      <a href="#top">About</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Open cart">
+      Cart <span class="badge" id="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Collection 04 — Winter</p>
+      <h1>Objects that<br>hold the <em>room</em>.</h1>
+      <p>A short collection of audio, light and desk pieces. Made to be used every day, and to look right when nobody is using them.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#c9cffd" stop-opacity=".2"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="132" fill="none" stroke="#2f4bff" stroke-opacity=".22"/>
+        <g class="spin">
+          <circle cx="200" cy="68" r="9" fill="#2f4bff"/>
+          <circle cx="332" cy="200" r="5" fill="#141414" fill-opacity=".45"/>
+          <circle cx="200" cy="332" r="6" fill="#141414" fill-opacity=".3"/>
+          <circle cx="68" cy="200" r="4" fill="#141414" fill-opacity=".25"/>
+        </g>
+        <g fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round">
+          <path d="M120 214c0-44 36-80 80-80s80 36 80 80" />
+          <rect x="104" y="206" width="26" height="56" rx="12" fill="#ffffff"/>
+          <rect x="270" y="206" width="26" height="56" rx="12" fill="#ffffff"/>
+        </g>
+        <circle cx="200" cy="200" r="176" fill="url(#hg1)" opacity=".35"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="filters">
+      <div class="chips" role="tablist" aria-label="Filter products">
+        <button class="chip" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="audio">Audio</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="light">Light</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="desk">Desk</button>
+      </div>
+      <span class="count" id="count">8 objects</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="close" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+    <p class="note">Shipping and taxes calculated at checkout.</p>
+    <button class="checkout" id="checkout">Checkout</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<footer class="wrap">
+  <span>NOVA — Objects for the desk</span>
+  <span>Designed and built by Mariam Ragab</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var art = {
+    headphones: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e7e6f8"/><g fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"><path d="M120 176c0-44 36-80 80-80s80 36 80 80"/><rect x="98" y="168" width="34" height="72" rx="16" fill="#fff"/><rect x="268" y="168" width="34" height="72" rx="16" fill="#fff"/></g><circle cx="200" cy="150" r="96" fill="none" stroke="#2f4bff" stroke-opacity=".18" stroke-width="2"/></svg>',
+    speaker: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e6efe8"/><g stroke="#141414" stroke-width="3" fill="none"><rect x="156" y="60" width="88" height="180" rx="44" fill="#fff"/><circle cx="200" cy="118" r="24"/><circle cx="200" cy="182" r="13"/></g><path d="M148 240h104" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>',
+    lamp: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#f6ead9"/><g stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"><path d="M196 244V128c0-30 24-52 54-52h34"/><path d="M284 76l24 40-52 12z" fill="#fff"/><path d="M160 244h72"/></g><circle cx="272" cy="150" r="46" fill="#f2b463" opacity=".35"/></svg>',
+    candle: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#f2e7e1"/><g stroke="#141414" stroke-width="3" fill="#fff"><rect x="162" y="140" width="76" height="104" rx="6"/><path d="M200 140v-16"/></g><path d="M200 118c8-12 6-22 0-30-6 8-8 18 0 30z" fill="#e07a3f"/><ellipse cx="200" cy="246" rx="52" ry="7" fill="none" stroke="#141414" stroke-width="2" opacity=".25"/></svg>',
+    keyboard: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e9e9ee"/><g stroke="#141414" stroke-width="3" fill="#fff"><rect x="76" y="112" width="248" height="92" rx="12"/></g><g stroke="#141414" stroke-width="2" opacity=".55"><path d="M96 136h208M96 158h208M96 180h150"/></g><rect x="256" y="180" width="48" height="0" fill="none"/></svg>',
+    mug: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e8eee9"/><g stroke="#141414" stroke-width="3" fill="#fff"><path d="M150 112h92v88a28 28 0 0 1-28 28h-36a28 28 0 0 1-28-28z"/><path d="M242 132h18a24 24 0 0 1 0 48h-18"/></g><path d="M168 96c6-12 6-20 0-28M196 96c6-12 6-20 0-28" stroke="#141414" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".35"/></svg>',
+    stand: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#efe6f2"/><g stroke="#141414" stroke-width="3" fill="#fff" stroke-linejoin="round"><path d="M126 224l48-124h52l48 124z"/><path d="M160 176h80"/></g><ellipse cx="200" cy="232" rx="86" ry="9" fill="none" stroke="#141414" stroke-width="2" opacity=".22"/></svg>',
+    pebble: '<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e5edf4"/><g stroke="#141414" stroke-width="3" fill="#fff"><ellipse cx="200" cy="168" rx="74" ry="58"/><circle cx="200" cy="168" r="22" fill="none"/></g><circle cx="200" cy="168" r="86" fill="none" stroke="#2f4bff" stroke-opacity=".16" stroke-width="2"/></svg>'
+  };
+
+  var products = [
+    {id:'halo',   name:'Halo Headphones', cat:'audio', price:129, art:'headphones'},
+    {id:'column', name:'Column Speaker',  cat:'audio', price:189, art:'speaker'},
+    {id:'arc',    name:'Arc Desk Lamp',   cat:'light', price:96,  art:'lamp'},
+    {id:'ember',  name:'Ember Candle',    cat:'light', price:34,  art:'candle'},
+    {id:'slate',  name:'Slate Keyboard',  cat:'desk',  price:148, art:'keyboard'},
+    {id:'mono',   name:'Mono Mug',        cat:'desk',  price:24,  art:'mug'},
+    {id:'ridge',  name:'Ridge Stand',     cat:'desk',  price:58,  art:'stand'},
+    {id:'pebble', name:'Pebble Speaker',  cat:'audio', price:79,  art:'pebble'}
+  ];
+
+  var grid = document.getElementById('grid');
+  var countEl = document.getElementById('count');
+  var badge = document.getElementById('badge');
+  var itemsEl = document.getElementById('items');
+  var subtotalEl = document.getElementById('subtotal');
+  var drawer = document.getElementById('drawer');
+  var scrim = document.getElementById('scrim');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem('nova-cart') || '{}') || {}; } catch(e){ cart = {}; }
+
+  function money(n){ return '$' + n; }
+
+  function renderGrid(){
+    grid.innerHTML = products.map(function(p){
+      return '<article class="card" data-cat="'+p.cat+'" data-id="'+p.id+'">'+
+        '<div class="thumb">'+art[p.art]+'</div>'+
+        '<div class="info">'+
+          '<span class="cat">'+p.cat+'</span>'+
+          '<span class="name">'+p.name+'</span>'+
+          '<div class="row"><span class="price">'+money(p.price)+'</span>'+
+          '<button class="add" data-add="'+p.id+'">Add</button></div>'+
+        '</div></article>';
+    }).join('');
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
+  }
+
+  function save(){
+    try { localStorage.setItem('nova-cart', JSON.stringify(cart)); } catch(e){}
+  }
+
+  function cartCount(){
+    return Object.keys(cart).reduce(function(s,k){ return s + cart[k]; }, 0);
+  }
+
+  function cartTotal(){
+    return Object.keys(cart).reduce(function(s,k){
+      var p = products.filter(function(x){ return x.id === k; })[0];
+      return s + (p ? p.price * cart[k] : 0);
+    }, 0);
+  }
+
+  function renderCart(){
+    var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0; });
+    if(!keys.length){
+      itemsEl.innerHTML = '<p class="empty">Nothing here yet.<br>Pick something from the collection.</p>';
+    } else {
+      itemsEl.innerHTML = keys.map(function(k){
+        var p = products.filter(function(x){ return x.id === k; })[0];
+        return '<div class="item">'+
+          '<div class="pic">'+art[p.art]+'</div>'+
+          '<div><h3>'+p.name+'</h3><span class="p">'+money(p.price)+'</span></div>'+
+          '<div class="qty"><button data-step="-1" data-id="'+k+'" aria-label="Decrease">−</button>'+
+          '<span>'+cart[k]+'</span>'+
+          '<button data-step="1" data-id="'+k+'" aria-label="Increase">+</button></div>'+
+        '</div>';
+      }).join('');
+    }
+    subtotalEl.textContent = money(cartTotal());
+    badge.textContent = cartCount();
+    badge.classList.add('pop');
+    setTimeout(function(){ badge.classList.remove('pop'); }, 260);
+    save();
+  }
+
+  function addToCart(id, btn){
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    toast(products.filter(function(p){ return p.id === id; })[0].name + ' added to cart');
+    if(btn){
+      btn.classList.add('done');
+      btn.textContent = 'Added';
+      setTimeout(function(){ btn.classList.remove('done'); btn.textContent = 'Add'; }, 1200);
+    }
+  }
+
+  /* ---- filter with a FLIP transition ---- */
+  function applyFilter(cat){
+    var cards = Array.prototype.slice.call(grid.children);
+    var first = new Map();
+    cards.forEach(function(c){ first.set(c, c.getBoundingClientRect()); });
+
+    var shown = 0;
+    cards.forEach(function(c){
+      var match = cat === 'all' || c.dataset.cat === cat;
+      c.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    countEl.textContent = shown + (shown === 1 ? ' object' : ' objects');
+
+    cards.forEach(function(c){
+      if(c.style.display === 'none') return;
+      var last = c.getBoundingClientRect();
+      var prev = first.get(c);
+      if(!prev || !prev.width) return;
+      var dx = prev.left - last.left, dy = prev.top - last.top;
+      if(!dx && !dy) return;
+      c.animate(
+        [{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],
+        {duration:520, easing:'cubic-bezier(.22,.61,.36,1)'}
+      );
+    });
+  }
+
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-add]');
+    if(btn) addToCart(btn.dataset.add, btn);
+  });
+
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-selected','false'); });
+      chip.setAttribute('aria-selected','true');
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  itemsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-step]');
+    if(!btn) return;
+    var id = btn.dataset.id;
+    cart[id] = (cart[id] || 0) + Number(btn.dataset.step);
+    if(cart[id] <= 0) delete cart[id];
+    renderCart();
+  });
+
+  function openCart(){ drawer.classList.add('on'); scrim.classList.add('on'); }
+  function closeCart(){ drawer.classList.remove('on'); scrim.classList.remove('on'); }
+
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  scrim.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeCart(); });
+  document.getElementById('checkout').addEventListener('click', function(){
+    if(!cartCount()){ toast('Your cart is empty'); return; }
+    toast('This is a demo store — no payment is taken');
+  });
+
+  renderGrid();
+  renderCart();
+  applyFilter('all');
+})();
+</script>
+</body>
+</html>

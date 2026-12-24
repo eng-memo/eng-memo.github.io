@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نور — مواقيت الصلاة والأذكار</title>
+<meta name="description" content="نور — مواقيت الصلاة والعد التنازلي للصلاة القادمة، وسبحة إلكترونية وأذكار يومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0d1b2a;
+    --night-2:#152b40;
+    --cream:#f6f1e7;
+    --sand:#e9dfcb;
+    --gold:#c9a227;
+    --gold-soft:#e3c46a;
+    --ink:#12202e;
+    --muted:#6d7b89;
+    --card:#ffffff;
+    --line:#e6ddcc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{margin:0;font-weight:600}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:min(720px,calc(100% - 32px));margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(165deg,var(--night) 0%,var(--night-2) 62%,#1d3a54 100%);
+    color:var(--cream);padding:34px 0 132px;position:relative;overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute;inset:auto -10% -60px -10%;height:160px;
+    background:radial-gradient(ellipse at 50% 100%,rgba(201,162,39,.25),transparent 70%);
+  }
+  .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:.02em}
+  .brand svg{width:26px;height:26px}
+  .city{font-size:12px;color:#9fb3c4;display:flex;align-items:center;gap:6px}
+  .city svg{width:14px;height:14px;opacity:.8}
+  .date{font-size:12px;color:#9fb3c4;margin-top:6px}
+  .headline{position:relative;z-index:2;margin-top:26px;font-size:13px;color:#9fb3c4}
+  .count{position:relative;z-index:2;display:flex;align-items:flex-end;gap:14px;margin-top:8px}
+  .count .big{font-family:Amiri,serif;font-size:clamp(46px,12vw,72px);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .count .sep{font-size:30px;color:#5c7488;padding-bottom:10px}
+  .count .lbl{font-size:12px;color:#9fb3c4;padding-bottom:12px}
+
+  /* ---------- next prayer card ---------- */
+  .next-card{
+    background:var(--card);border-radius:22px;padding:22px 24px;margin-top:-104px;position:relative;z-index:3;
+    box-shadow:0 26px 50px -34px rgba(13,27,42,.55);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+  }
+  .next-card .who span{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .next-card .who strong{display:block;font-size:26px;margin-top:2px}
+  .next-card .when{text-align:left}
+  .next-card .when strong{display:block;font-family:Amiri,serif;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+  .next-card .when span{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+  .progress{height:4px;background:#eee6d6;border-radius:100px;overflow:hidden;margin-top:16px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0;border-radius:100px;transition:width 1s linear}
+
+  /* ---------- prayer list ---------- */
+  .section{margin-top:26px}
+  .section h2{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .section h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .times{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);transition:background .3s}
+  .row:last-child{border-bottom:0}
+  .row .nm{display:flex;align-items:center;gap:10px;font-size:15px}
+  .row .nm i{width:6px;height:6px;border-radius:100px;background:#d8cdb7;display:block}
+  .row .tm{font-family:Amiri,serif;font-size:19px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .row.now{background:#fdf8ec}
+  .row.now .nm{font-weight:600}
+  .row.now .nm i{background:var(--gold)}
+  .row.now .tm{color:#a3821a}
+  .row.past{opacity:.45}
+
+  /* ---------- tasbih ---------- */
+  .tasbih{background:var(--night);color:var(--cream);border-radius:22px;padding:26px;margin-top:26px;text-align:center;position:relative;overflow:hidden}
+  .tasbih::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 70%);top:-120px;left:-60px}
+  .tasbih h2{font-size:15px;color:#9fb3c4;font-weight:500;margin-bottom:18px}
+  .dhikr-txt{font-family:Amiri,serif;font-size:22px;line-height:1.7;margin-bottom:22px;color:#f2e9d6}
+  .ring-wrap{position:relative;width:190px;height:190px;margin:0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-wrap .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Amiri,serif;font-size:54px;font-variant-numeric:tabular-nums}
+  .tap{position:absolute;inset:0;border-radius:50%;cursor:pointer}
+  .tap:active{transform:scale(.98)}
+  .tbtn{display:flex;justify-content:center;gap:12px;margin-top:20px}
+  .tbtn button{font-size:12px;color:#9fb3c4;border:1px solid rgba(246,241,231,.18);padding:8px 16px;border-radius:100px;transition:background .25s,color .25s}
+  .tbtn button:hover{background:rgba(246,241,231,.08);color:var(--cream)}
+
+  /* ---------- adhkar ---------- */
+  .adhkar{display:grid;gap:12px;margin-top:12px}
+  .adh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+  .adh p{font-family:Amiri,serif;font-size:19px;line-height:1.8;margin:0;color:#243444}
+  .adh .foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .adh .rep{font-size:11px;color:var(--muted)}
+  .adh .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .adh button.tap2{background:#f4efe3;border:1px solid var(--line);border-radius:100px;padding:7px 16px;font-size:12px;transition:background .2s,transform .15s}
+  .adh button.tap2:hover{background:#ece4d2}
+  .adh button.tap2:active{transform:scale(.97)}
+  .adh.done{background:#f7f3e7;border-color:#e0d3ae}
+
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:34px 0 46px}
+
+  @media (max-width:420px){
+    .next-card{padding:18px}
+    .next-card .who strong{font-size:22px}
+    .ring-wrap{width:164px;height:164px}
+    .ring-wrap .val{font-size:46px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M16.5 3.6a8.6 8.6 0 1 0 3.9 11.6A7 7 0 0 1 16.5 3.6z" stroke="#e3c46a" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        نور
+      </div>
+      <div>
+        <div class="city">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg>
+          المنصورة، مصر
+        </div>
+        <div class="date" id="today">—</div>
+      </div>
+    </div>
+
+    <p class="headline">الصلاة القادمة</p>
+    <div class="count">
+      <span class="big" id="cd">--:--:--</span>
+      <span class="lbl" id="cdLabel">متبقي</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="next-card">
+    <div class="who">
+      <span>الصلاة القادمة</span>
+      <strong id="nextName">—</strong>
+    </div>
+    <div class="when">
+      <strong id="nextTime">—</strong>
+      <span id="nextHint">—</span>
+    </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <section class="section">
+    <h2>مواقيت اليوم</h2>
+    <div class="times" id="times"></div>
+  </section>
+
+  <section class="tasbih">
+    <h2>سبحة</h2>
+    <div class="dhikr-txt">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ<br>سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
+    <div class="ring-wrap">
+      <svg width="100%" height="100%" viewBox="0 0 190 190">
+        <circle cx="95" cy="95" r="84" fill="none" stroke="rgba(246,241,231,.14)" stroke-width="8"/>
+        <circle id="ring" cx="95" cy="95" r="84" fill="none" stroke="#c9a227" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8"
+                style="transition:stroke-dashoffset .35s cubic-bezier(.22,.61,.36,1)"/>
+      </svg>
+      <div class="val" id="tval">0</div>
+      <button class="tap" id="tap" aria-label="عدّ التسبيح"></button>
+    </div>
+    <div class="tbtn">
+      <button id="treset">تصفير</button>
+      <button id="tcycle">الهدف: 33</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>أذكار اليوم</h2>
+    <div class="adhkar" id="adhkar"></div>
+  </section>
+
+  <footer>نور — مواقيت الصلاة والأذكار · تصميم وبناء مريم رجب</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var LAT = 31.0409, LNG = 31.3785, TZ = "Africa/Cairo";
+  var AR = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var AR_MONTH = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  function rad(d){ return d * Math.PI / 180; }
+  function deg(r){ return r * 180 / Math.PI; }
+
+  function sunPosition(jd){
+    var D = jd - 2451545.0;
+    var g = rad((357.529 + 0.98560028 * D) % 360);
+    var q = (280.459 + 0.98564736 * D) % 360;
+    var L = rad((q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360);
+    var e = rad(23.439 - 0.00000036 * D);
+    var RA = deg(Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L))) / 15;
+    RA = (RA + 24) % 24;
+    var decl = Math.asin(Math.sin(e) * Math.sin(L));
+    var eqt = q / 15 - RA;
+    return {decl: decl, eqt: eqt};
+  }
+
+  function julian(y, m, d){
+    if(m <= 2){ y -= 1; m += 12; }
+    var A = Math.floor(y / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+
+  /* local mean time -> actual solar noon in local clock hours */
+  function dhuhrHours(jd){
+    var s = sunPosition(jd + 0.5 - LNG / 360);
+    return 12 + tzOffsetHours(jd) - LNG / 15 - s.eqt;
+  }
+
+  function tzOffsetHours(jd){
+    var ms = (jd - 2440587.5) * 86400000;
+    return offsetAt(new Date(ms));
+  }
+
+  var offsetCache = {};
+  function offsetAt(date){
+    var dtf = new Intl.DateTimeFormat("en-US", {timeZone:TZ, hour12:false, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"});
+    var p = {};
+    dtf.formatToParts(date).forEach(function(x){ p[x.type] = x.value; });
+    var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+    return (asUTC - date.getTime()) / 3600000;
+  }
+
+  function hourAngle(angleDeg, lat, decl){
+    var cosH = (-Math.sin(rad(angleDeg)) - Math.sin(rad(lat)) * Math.sin(decl)) / (Math.cos(rad(lat)) * Math.cos(decl));
+    if(cosH > 1 || cosH < -1) return NaN;
+    return deg(Math.acos(cosH)) / 15;
+  }
+
+  function timesFor(y, m, d){
+    var jd = julian(y, m, d);
+    var noon = dhuhrHours(jd);
+    var s = sunPosition(jd + (noon - 12) / 24);
+
+    var fajrH = noon - hourAngle(19.5, LAT, s.decl);
+    var riseH = noon - hourAngle(0.833, LAT, s.decl);
+    var setH  = noon + hourAngle(0.833, LAT, s.decl);
+    var ishaH = noon + hourAngle(17.5, LAT, s.decl);
+
+    var asrAlt = deg(Math.atan(1 / (1 + Math.tan(Math.abs(rad(LAT) - s.decl)))));
+    var asrH = noon + hourAngle(-asrAlt, LAT, s.decl);
+
+    var off = offsetAt(new Date(Date.UTC(y, m - 1, d, 12)));
+    function toDate(h){
+      return new Date(Date.UTC(y, m - 1, d) + (h - off) * 3600000);
+    }
+
+    return {
+      Fajr: toDate(fajrH),
+      Sunrise: toDate(riseH),
+      Dhuhr: toDate(noon),
+      Asr: toDate(asrH),
+      Maghrib: toDate(setH),
+      Isha: toDate(ishaH)
+    };
+  }
+
+  function fmt(date){
+    return new Intl.DateTimeFormat("ar-EG", {timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:true}).format(date);
+  }
+  function fmtShort(date){
+    return new Intl.DateTimeFormat("ar-EG", {timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:true}).format(date);
+  }
+  function nowParts(){
+    var dtf = new Intl.DateTimeFormat("en-US", {timeZone:TZ, hour12:false, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", weekday:"short"});
+    var p = {};
+    dtf.formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+    return {y:+p.year, m:+p.month, d:+p.day, H:(+p.hour)%24, M:+p.minute, S:+p.second};
+  }
+
+  var names = [
+    {key:"Fajr", label:"الفجر"},
+    {key:"Sunrise", label:"الشروق"},
+    {key:"Dhuhr", label:"الظهر"},
+    {key:"Asr", label:"العصر"},
+    {key:"Maghrib", label:"المغرب"},
+    {key:"Isha", label:"العشاء"}
+  ];
+
+  var state = {times:null, tomorrow:null, now:null};
+
+  function compute(){
+    var n = nowParts();
+    state.now = n;
+    state.times = timesFor(n.y, n.m, n.d);
+    var next = new Date(Date.UTC(n.y, n.m - 1, n.d) + 86400000);
+    var nn = {y:next.getUTCFullYear(), m:next.getUTCMonth() + 1, d:next.getUTCDate()};
+    state.tomorrow = timesFor(nn.y, nn.m, nn.d);
+    state.tomorrowDate = nn;
+
+    var wd = new Date(Date.UTC(n.y, n.m - 1, n.d)).getUTCDay();
+    document.getElementById("today").textContent = AR[wd] + " " + n.d + " " + AR_MONTH[n.m - 1] + " " + n.y;
+  }
+
+  function nextPrayer(){
+    var now = Date.now();
+    var order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    for(var i = 0; i < order.length; i++){
+      var t = state.times[order[i]];
+      if(t.getTime() > now) return {key:order[i], at:t, label:names.filter(function(x){return x.key===order[i];})[0].label};
+    }
+    return {key:"Fajr", at:state.tomorrow.Fajr, label:"الفجر", tomorrow:true};
+  }
+
+  function renderTimes(){
+    var np = nextPrayer();
+    var html = names.map(function(n){
+      var t = state.times[n.key];
+      var cls = "";
+      if(n.key === np.key && !np.tomorrow) cls = "now";
+      else if(t.getTime() < Date.now()) cls = "past";
+      return '<div class="row '+cls+'"><span class="nm"><i></i>'+n.label+'</span><span class="tm">'+fmt(t)+'</span></div>';
+    }).join("");
+    document.getElementById("times").innerHTML = html;
+  }
+
+  function pad(x){ return (x < 10 ? "0" : "") + x; }
+
+  function tick(){
+    var np = nextPrayer();
+    var diff = np.at.getTime() - Date.now();
+    if(diff < 0) diff = 0;
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+
+    document.getElementById("cd").textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+    document.getElementById("nextName").textContent = np.label;
+    document.getElementById("nextTime").textContent = fmt(np.at);
+    document.getElementById("nextHint").textContent = np.tomorrow ? "غدًا" : "اليوم";
+
+    var total = 0, elapsed = 0;
+    if(!np.tomorrow){
+      var order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+      var idx = order.indexOf(np.key);
+      var prevKey = idx > 0 ? order[idx - 1] : "Isha";
+      var prev = idx > 0 ? state.times[prevKey] : state.times.Isha;
+      total = np.at - prev;
+      elapsed = Date.now() - prev;
+    } else {
+      total = np.at - state.times.Isha;
+      elapsed = Date.now() - state.times.Isha;
+    }
+    var pct = total > 0 ? Math.min(100, Math.max(0, elapsed / total * 100)) : 0;
+    document.getElementById("bar").style.width = pct + "%";
+
+    if(new Date().getSeconds() === 0) renderTimes();
+  }
+
+  /* ---------- tasbih ---------- */
+  var count = 0, target = 33;
+  var CIRC = 2 * Math.PI * 84;
+  function renderTasbih(){
+    document.getElementById("tval").textContent = count;
+    var frac = (count % target) / target;
+    if(count > 0 && count % target === 0) frac = 1;
+    document.getElementById("ring").style.strokeDashoffset = CIRC * (1 - frac);
+  }
+  document.getElementById("tap").addEventListener("click", function(){
+    count++;
+    renderTasbih();
+    if(navigator.vibrate) navigator.vibrate(8);
+  });
+  document.getElementById("treset").addEventListener("click", function(){
+    count = 0; renderTasbih();
+  });
+  document.getElementById("tcycle").addEventListener("click", function(e){
+    target = target === 33 ? 99 : (target === 99 ? 100 : 33);
+    e.target.textContent = "الهدف: " + target;
+    renderTasbih();
+  });
+
+  /* ---------- adhkar ---------- */
+  var adhkar = [
+    {txt:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", rep:100},
+    {txt:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", rep:100},
+    {txt:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", rep:100},
+    {txt:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", rep:10},
+    {txt:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", rep:3}
+  ];
+
+  var adhEl = document.getElementById("adhkar");
+  adhEl.innerHTML = adhkar.map(function(a, i){
+    return '<div class="adh" data-i="'+i+'">'+
+      '<p>'+a.txt+'</p>'+
+      '<div class="foot"><span class="rep">التكرار: '+a.rep+'</span>'+
+      '<span class="cnt" id="c'+i+'">0 / '+a.rep+'</span>'+
+      '<button class="tap2" data-tap="'+i+'">سبّح</button></div></div>';
+  }).join("");
+
+  var counts = adhkar.map(function(){ return 0; });
+
+  adhEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-tap]");
+    if(!b) return;
+    var i = +b.dataset.tap;
+    if(counts[i] >= adhkar[i].rep) return;
+    counts[i]++;
+    document.getElementById("c" + i).textContent = counts[i] + " / " + adhkar[i].rep;
+    if(counts[i] >= adhkar[i].rep){
+      b.closest(".adh").classList.add("done");
+      b.textContent = "تم";
+      if(navigator.vibrate) navigator.vibrate([12, 40, 12]);
+    }
+  });
+
+  compute();
+  renderTimes();
+  renderTasbih();
+  tick();
+  setInterval(tick, 1000);
+  setInterval(function(){ compute(); renderTimes(); }, 60000);
+})();
+</script>
+</body>
+</html>

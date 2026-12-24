@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MELT — The S'mores Cookie</title>
+<meta name="description" content="MELT — a s'mores cookie built in three layers. Dark chocolate, toasted marshmallow, brown butter dough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7ecd9;
+    --milk:#fffaf1;
+    --cocoa:#2b1710;
+    --cocoa-soft:#3d2418;
+    --caramel:#c07a37;
+    --caramel-soft:#e0a765;
+    --line:rgba(43,23,16,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--cocoa);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+
+  /* progress */
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--caramel);width:0;z-index:80}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .4s,box-shadow .4s,padding .4s}
+  nav.solid{background:rgba(247,236,217,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{font-family:"DM Serif Display",serif;font-size:26px;letter-spacing:.24em}
+  .links{display:flex;gap:36px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .links a{opacity:.72;transition:opacity .3s}
+  .links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--cocoa);color:var(--cream);padding:12px 24px;border-radius:100px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:transform .3s,background .3s}
+  .btn:hover{transform:translateY(-2px);background:#1c0e08}
+  .btn.ghost{background:transparent;color:var(--cocoa);border:1px solid var(--line)}
+
+  /* hero */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:120px 0 60px;position:relative}
+  .kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--caramel);margin:0 0 26px}
+  .hero h1{font-size:clamp(58px,9vw,128px);line-height:.86}
+  .hero h1 span{display:block}
+  .hero h1 em{font-style:italic;color:var(--caramel)}
+  .hero p{max-width:36ch;margin:30px 0 34px;font-size:17px;line-height:1.65;opacity:.78}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stack{position:relative;height:min(78vh,620px);display:grid;place-items:center}
+  .stack-shadow{position:absolute;bottom:8%;width:70%;height:34px;background:radial-gradient(ellipse at center,rgba(43,23,16,.28),transparent 70%);filter:blur(6px)}
+  .cookie{position:absolute;width:min(86%,420px);aspect-ratio:1/1;transform-style:preserve-3d;will-change:transform}
+  .layer{position:absolute;inset:0;display:grid;place-items:center}
+  .layer > svg{width:var(--w,100%);height:auto;display:block}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.5;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-hint i{display:block;width:1px;height:44px;background:linear-gradient(var(--cocoa),transparent);animation:drop 2.2s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.2;transform:scaleY(.4)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* sections */
+  section{position:relative}
+  .panel{padding:120px 0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .split.flip .art{order:-1}
+  .num{font-size:12px;letter-spacing:.3em;color:var(--caramel);margin:0 0 18px}
+  .panel h2{font-size:clamp(38px,4.6vw,64px);line-height:1.02;margin-bottom:24px}
+  .panel h2 em{font-style:italic;color:var(--caramel)}
+  .panel p{font-size:17px;line-height:1.7;opacity:.78;max-width:44ch}
+  .facts{display:flex;gap:44px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+  .facts div span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-bottom:6px}
+  .facts div strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px}
+  .art{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;display:grid;place-items:center}
+  .art svg{width:100%;height:100%;display:block}
+
+  /* dark section */
+  .dark{background:var(--cocoa);color:var(--cream)}
+  .dark .panel p{opacity:.72}
+  .dark .facts{border-color:rgba(247,236,217,.2)}
+  .dark .num{color:var(--caramel-soft)}
+
+  /* stack build */
+  .build{height:200vh;position:relative}
+  .build-inner{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;overflow:hidden}
+  .build-art{position:relative;height:100%;display:grid;place-items:center}
+  .b-layer{position:absolute;width:min(74%,380px);aspect-ratio:1/1;will-change:transform,opacity;display:grid;place-items:center}
+  .b-layer > svg{width:var(--w,100%);height:auto;display:block}
+  .build-copy h2{font-size:clamp(34px,4vw,56px);line-height:1.04}
+  .steps{list-style:none;padding:0;margin:38px 0 0;display:flex;flex-direction:column;gap:22px}
+  .steps li{display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;opacity:.32;transition:opacity .5s}
+  .steps li.on{opacity:1}
+  .steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:100px;border:1px solid var(--line);font-size:13px;font-weight:500}
+  .steps h3{font-family:"DM Sans",sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;margin-bottom:3px}
+  .steps p{font-size:14px;opacity:.7;margin:0;line-height:1.5}
+
+  /* melt band */
+  .melt{background:var(--caramel);color:#2b1710;overflow:hidden}
+  .melt .panel{padding:150px 0;text-align:center}
+  .melt h2{font-size:clamp(46px,8vw,120px);line-height:.92}
+  .melt p{margin:26px auto 0;max-width:40ch;color:#3a2418}
+  .drip{position:absolute;top:0;width:2px;background:linear-gradient(rgba(43,23,16,.45),transparent);animation:drip 5s linear infinite}
+  @keyframes drip{0%{height:0;opacity:0}20%{opacity:1}100%{height:100%;opacity:0}}
+
+  /* final */
+  .final{text-align:center;padding:150px 0 120px}
+  .final h2{font-size:clamp(40px,6vw,88px);line-height:.98;margin-bottom:30px}
+  .final .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:34px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.6}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:110px;min-height:auto;gap:10px}
+    .hero-stack{height:52vh;order:-1}
+    .split{grid-template-columns:1fr;gap:36px}
+    .split.flip .art{order:0}
+    .build-inner{grid-template-columns:1fr;gap:20px;padding-top:80px}
+    .build-art{height:42vh}
+    .b-layer{width:min(58%,240px)}
+    .links{display:none}
+    .facts{gap:28px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">MELT</a>
+    <div class="links">
+      <a href="#flavour">Flavour</a>
+      <a href="#craft">Craft</a>
+      <a href="#stack">The Stack</a>
+      <a href="#story">Story</a>
+    </div>
+    <a class="btn" href="#shop">Shop now</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div>
+    <p class="kicker">Small batch · Baked to order</p>
+    <h1><span>The</span><span><em>S'mores</em></span><span>Cookie</span></h1>
+    <p>Three layers, one bite. Brown butter dough, a slab of dark chocolate, and a marshmallow torched until it just starts to catch.</p>
+    <div class="cta">
+      <a class="btn" href="#shop">Order a box</a>
+      <a class="btn ghost" href="#stack">See the stack</a>
+    </div>
+  </div>
+  <div class="hero-stack">
+    <div class="stack-shadow"></div>
+    <div class="cookie" id="heroCookie">
+      <div class="layer" id="hL1" style="--w:100%"></div>
+      <div class="layer" id="hL2" style="--w:62%"></div>
+      <div class="layer" id="hL3" style="--w:40%"></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i>Scroll</div>
+</header>
+
+<section id="flavour">
+  <div class="wrap panel split">
+    <div class="reveal">
+      <p class="num">01 — Dark chocolate</p>
+      <h2>Seventy percent,<br>cut <em>thick</em>.</h2>
+      <p>We do not use chips. A single slab of 70% couverture goes into the middle of every cookie, so the centre stays molten for a full ten minutes after it leaves the oven.</p>
+      <div class="facts">
+        <div><span>Cocoa</span><strong>70%</strong></div>
+        <div><span>Slab</span><strong>22 g</strong></div>
+        <div><span>Bake</span><strong>11 min</strong></div>
+      </div>
+    </div>
+    <div class="art reveal" id="chocArt"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap panel split flip">
+    <div class="reveal">
+      <p class="num">02 — Toasted marshmallow</p>
+      <h2>Torched, not<br><em>toasted</em>.</h2>
+      <p>A vanilla marshmallow is piped on top and hit with a flame until the surface blisters. The char is the point: it is what stops the sugar from turning into pure sweetness.</p>
+      <div class="facts">
+        <div><span>Vanilla</span><strong>Madagascar</strong></div>
+        <div><span>Torch</span><strong>1,300 °C</strong></div>
+        <div><span>Char</span><strong>Medium</strong></div>
+      </div>
+    </div>
+    <div class="art reveal" id="marshArt"></div>
+  </div>
+</section>
+
+<section class="build" id="stack">
+  <div class="build-inner wrap">
+    <div class="build-art">
+      <div class="b-layer" id="b1" style="--w:100%"></div>
+      <div class="b-layer" id="b2" style="--w:60%"></div>
+      <div class="b-layer" id="b3" style="--w:38%"></div>
+    </div>
+    <div class="build-copy">
+      <p class="num">03 — The stack</p>
+      <h2>Built in<br>three moves.</h2>
+      <ul class="steps" id="steps">
+        <li class="on"><b>1</b><div><h3>Dough</h3><p>Brown butter, muscovado and a two-hour chill, so the cookie holds its shape instead of spreading flat.</p></div></li>
+        <li><b>2</b><div><h3>Chocolate</h3><p>A frozen slab pressed into the centre. Cold going in means molten coming out.</p></div></li>
+        <li><b>3</b><div><h3>Marshmallow</h3><p>Piped after the bake, then torched to order. Never baked twice.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="melt" id="craft">
+  <div class="wrap panel">
+    <div class="reveal">
+      <p class="num" style="color:#4a2d1c">04 — Feel it</p>
+      <h2>It should<br>still move.</h2>
+      <p>If the centre does not pull when you break it, it has been out of the oven too long. We bake in batches of twenty-four, four times a day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final wrap" id="story">
+  <div class="reveal">
+    <p class="num" style="text-align:center">05 — Story</p>
+    <h2>One cookie.<br>No menu.</h2>
+    <div class="row">
+      <a class="btn" href="#shop" id="shop">Order a box of six</a>
+      <a class="btn ghost" href="#top">Back to top</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>MELT — S'mores Cookie, Mansoura</span>
+  <span>Designed and built by Mariam Ragab</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- drawn artwork ---------- */
+  function cookieDough(size){
+    return '<svg viewBox="0 0 400 400" aria-hidden="true">'+
+      '<defs><radialGradient id="dg'+size+'" cx="38%" cy="32%"><stop offset="0" stop-color="#e6b877"/><stop offset="1" stop-color="#b8793a"/></radialGradient></defs>'+
+      '<circle cx="200" cy="200" r="150" fill="url(#dg'+size+')"/>'+
+      '<g fill="#8d5626" opacity=".55">'+
+        '<circle cx="140" cy="140" r="7"/><circle cx="250" cy="128" r="5"/><circle cx="300" cy="212" r="8"/>'+
+        '<circle cx="122" cy="248" r="6"/><circle cx="196" cy="300" r="7"/><circle cx="276" cy="286" r="5"/>'+
+        '<circle cx="168" cy="196" r="4"/><circle cx="232" cy="236" r="4"/>'+
+      '</g>'+
+      '<circle cx="200" cy="200" r="150" fill="none" stroke="#8d5626" stroke-opacity=".35" stroke-width="3"/>'+
+    '</svg>';
+  }
+  function chocolateSlab(){
+    return '<svg viewBox="0 0 400 400" aria-hidden="true">'+
+      '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2a1b"/><stop offset="1" stop-color="#22110a"/></linearGradient></defs>'+
+      '<rect x="86" y="86" width="228" height="228" rx="26" fill="url(#cg)" transform="rotate(-3 200 200)"/>'+
+      '<g transform="rotate(-3 200 200)" fill="#6b3d25" opacity=".5">'+
+        '<rect x="106" y="106" width="90" height="90" rx="12"/><rect x="204" y="106" width="90" height="90" rx="12"/>'+
+        '<rect x="106" y="204" width="90" height="90" rx="12"/><rect x="204" y="204" width="90" height="90" rx="12"/>'+
+      '</g>'+
+    '</svg>';
+  }
+  function marshmallow(){
+    return '<svg viewBox="0 0 400 400" aria-hidden="true">'+
+      '<defs>'+
+        '<radialGradient id="mg" cx="40%" cy="30%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".62" stop-color="#f3e6cf"/><stop offset="1" stop-color="#d9bf9b"/></radialGradient>'+
+        '<linearGradient id="char" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6034"/><stop offset=".5" stop-color="#5c3a1e"/><stop offset="1" stop-color="#3a2411"/></linearGradient>'+
+      '</defs>'+
+      '<rect x="96" y="112" width="208" height="176" rx="34" fill="url(#mg)"/>'+
+      '<path d="M96 154c26 10 40-14 68 0s46-16 76 0 38-12 64 0v-34a34 34 0 0 0-34-34H130a34 34 0 0 0-34 34z" fill="url(#char)" opacity=".9"/>'+
+      '<g fill="#3a2411" opacity=".45"><circle cx="150" cy="196" r="6"/><circle cx="222" cy="188" r="4"/><circle cx="256" cy="230" r="7"/><circle cx="132" cy="250" r="5"/></g>'+
+    '</svg>';
+  }
+
+  var parts = {dough:cookieDough('a'), choc:chocolateSlab(), marsh:marshmallow()};
+
+  document.getElementById('hL1').innerHTML = parts.dough;
+  document.getElementById('hL2').innerHTML = parts.choc;
+  document.getElementById('hL3').innerHTML = parts.marsh;
+
+  document.getElementById('b1').innerHTML = parts.dough;
+  document.getElementById('b2').innerHTML = parts.choc;
+  document.getElementById('b3').innerHTML = parts.marsh;
+
+  document.getElementById('chocArt').innerHTML =
+    '<div style="position:absolute;inset:0;background:radial-gradient(circle at 40% 30%,#f0dfc6,#e2c9a4)"></div>'+
+    '<div style="position:relative;width:78%">'+chocolateSlab()+'</div>';
+
+  document.getElementById('marshArt').innerHTML =
+    '<div style="position:absolute;inset:0;background:radial-gradient(circle at 45% 25%,#4a2f1f,#24140c)"></div>'+
+    '<div style="position:relative;width:78%">'+marshmallow()+'</div>';
+
+  /* ---------- scroll ---------- */
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  var heroCookie = document.getElementById('heroCookie');
+  var hL1 = document.getElementById('hL1'), hL2 = document.getElementById('hL2'), hL3 = document.getElementById('hL3');
+  var b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps li'));
+  var buildSection = document.getElementById('stack');
+  var ticking = false;
+
+  function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
+
+  function frame(){
+    var y = window.scrollY || window.pageYOffset;
+
+    nav.classList.toggle('solid', y > 40);
+
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
+
+    /* hero: layers drift apart and tilt as you leave */
+    var h = clamp(y / 620, 0, 1);
+    heroCookie.style.transform = 'rotate(' + (h * -10) + 'deg) scale(' + (1 - h * .1) + ')';
+    hL3.style.transform = 'translateY(' + (-146 - h * 130) + 'px) rotate(' + (h * 6) + 'deg)';
+    hL2.style.transform = 'translateY(' + (-52 - h * 46) + 'px) rotate(' + (-3 - h * 10) + 'deg)';
+    hL1.style.transform = 'translateY(' + (44 + h * 60) + 'px)';
+
+    /* build section: 0 -> 1 across its own scroll */
+    var rect = buildSection.getBoundingClientRect();
+    var total = buildSection.offsetHeight - window.innerHeight;
+    var p = clamp((-rect.top) / (total || 1), 0, 1);
+
+    var s1 = clamp(p / .34, 0, 1);
+    var s2 = clamp((p - .3) / .34, 0, 1);
+    var s3 = clamp((p - .62) / .34, 0, 1);
+
+    b1.style.opacity = s1;
+    b1.style.transform = 'translateY(' + (44 + (1 - s1) * 90) + 'px) scale(' + (.86 + s1 * .14) + ')';
+
+    b2.style.opacity = s2;
+    b2.style.transform = 'translateY(' + (-52 + (1 - s2) * 60) + 'px) rotate(' + (-3 - s2 * 3) + 'deg) scale(' + (.8 + s2 * .2) + ')';
+
+    b3.style.opacity = s3;
+    b3.style.transform = 'translateY(' + (-146 + (1 - s3) * 60) + 'px) scale(' + (.8 + s3 * .2) + ')';
+
+    steps.forEach(function(li, i){
+      li.classList.toggle('on', p >= [0, .3, .62][i]);
+    });
+
+    ticking = false;
+  }
+
+  function onScroll(){
+    if(!ticking){ ticking = true; requestAnimationFrame(frame); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+
+  /* reveal on enter */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.16});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* drips in the melt band */
+  var melt = document.querySelector('.melt');
+  for(var i = 0; i < 14; i++){
+    var d = document.createElement('i');
+    d.className = 'drip';
+    d.style.left = (6 + i * 6.6) + '%';
+    d.style.animationDelay = (i * .37) + 's';
+    d.style.animationDuration = (4 + (i % 4)) + 's';
+    melt.appendChild(d);
+  }
+
+  frame();
+})();
+</script>
+</body>
+</html>
