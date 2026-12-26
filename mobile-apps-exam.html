@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#125e63">
+<meta name="robots" content="noindex">
+<title>امتحان برمجة تطبيقات المحمول</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23125e63'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16202b;
+  --ink-soft:#3d4b5c;
+  --muted:#6b7a8d;
+  --line:#e4e9f1;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --accent:#125e63;
+  --accent-soft:#e3f1f1;
+  --ok:#12805c;
+  --ok-soft:#e6f6ef;
+  --bad:#c33b4a;
+  --bad-soft:#fdecee;
+  --shadow:0 1px 2px rgba(22,32,43,.05), 0 8px 24px rgba(22,32,43,.06);
+  --radius:16px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,"Geeza Pro",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.9;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 0;
+}
+.bar-inner{
+  max-width:760px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:space-between;
+}
+.brand-kicker{
+  display:block;
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--muted);
+  text-transform:uppercase;
+  line-height:1.4;
+}
+.brand h1{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:-.2px;
+}
+.score{display:flex;gap:6px}
+.chip{
+  min-width:56px;
+  text-align:center;
+  padding:4px 8px 5px;
+  border-radius:11px;
+  background:#f4f6fa;
+  border:1px solid var(--line);
+  line-height:1.25;
+}
+.chip b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip span{display:block;font-size:10.5px;color:var(--muted)}
+.chip.ok{background:var(--ok-soft);border-color:#cdeadd}
+.chip.ok b{color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:#f6d3d7}
+.chip.bad b{color:var(--bad)}
+
+.progress{height:3px;background:#e9eef5;margin:8px -14px 0}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+/* ---------- layout ---------- */
+main{max-width:760px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom))}
+
+.hero{
+  background:linear-gradient(160deg,#125e63,#0c4247 70%);
+  color:#fff;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+.hero h2{margin:0 0 6px;font-size:19px;line-height:1.6;font-weight:700}
+.hero p{margin:0;font-size:13.5px;line-height:1.85;color:#d3e6e6}
+.hero .counts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero .counts span{
+  font-size:12px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.18);
+  padding:3px 10px;
+  border-radius:999px;
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:22px 2px 12px;
+}
+.section-head h3{margin:0;font-size:16.5px;font-weight:700}
+.section-head .rule{flex:1;height:1px;background:var(--line)}
+.section-head .tag{
+  font-size:11.5px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-radius:999px;
+  padding:2px 10px;
+  white-space:nowrap;
+}
+
+/* ---------- question card ---------- */
+.q{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 14px 12px;
+  margin-bottom:10px;
+}
+.q-head{display:flex;gap:10px;align-items:flex-start}
+.q-num{
+  flex:0 0 auto;
+  min-width:28px;
+  height:28px;
+  padding:0 6px;
+  border-radius:9px;
+  background:#eef2f8;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+  margin-top:4px;
+}
+.q.done .q-num{background:var(--accent-soft);color:var(--accent)}
+.q-text{margin:0;font-size:16px;line-height:1.95;color:var(--ink)}
+
+.opts{display:grid;gap:7px;margin-top:11px}
+.opt{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  text-align:right;
+  font:inherit;
+  font-size:15.5px;
+  line-height:1.7;
+  color:var(--ink);
+  background:#fbfcfe;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  min-height:46px;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, transform .08s;
+}
+.opt:active{transform:scale(.994)}
+.opt .opt-key{
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  background:#eef2f8;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.opt .opt-t{flex:1}
+.opt .opt-mark{
+  flex:0 0 auto;
+  font-size:15px;
+  font-weight:700;
+  opacity:0;
+  transition:opacity .15s;
+}
+
+.q.locked .opt{cursor:default}
+.opt.correct{
+  border-color:var(--ok);
+  background:var(--ok-soft);
+  color:#0b5c43;
+}
+.opt.correct .opt-key{background:#c9ecdc;color:#0b5c43}
+.opt.correct .opt-mark{opacity:1;color:var(--ok)}
+.opt.wrong{
+  border-color:var(--bad);
+  background:var(--bad-soft);
+  color:#8f2634;
+}
+.opt.wrong .opt-key{background:#f7cdd2;color:#8f2634}
+.opt.wrong .opt-mark{opacity:1;color:var(--bad)}
+.opt.muted{opacity:.55}
+
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{justify-content:center;font-weight:600}
+.opts.tf .opt .opt-t{flex:0 1 auto}
+
+.verdict{
+  margin-top:9px;
+  font-size:13.5px;
+  line-height:1.8;
+  border-radius:10px;
+  padding:0 10px;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .22s ease, opacity .22s ease, padding .22s ease;
+}
+.verdict.show{max-height:200px;opacity:1;padding:8px 10px}
+.verdict.good{background:var(--ok-soft);color:#0b5c43}
+.verdict.bad{background:var(--bad-soft);color:#8f2634}
+.verdict b{font-weight:700}
+
+/* ---------- final ---------- */
+.final-wrap{margin-top:22px}
+.btn-final{
+  width:100%;
+  font:inherit;
+  font-size:17px;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(160deg,#16696e,#0d4a4f);
+  border:0;
+  border-radius:15px;
+  padding:15px 16px;
+  min-height:54px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(13,74,79,.22);
+  transition:transform .08s, box-shadow .2s;
+}
+.btn-final:active{transform:scale(.995)}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0}
+
+.result{
+  display:none;
+  margin-top:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+.result.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.score-ring{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.ring{
+  flex:0 0 auto;
+  width:86px;
+  height:86px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.ring svg{position:absolute;inset:0;width:86px;height:86px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .ring-bg{stroke:#e9eef5}
+.ring .ring-fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring b{
+  position:relative;
+  font-size:20px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.ring b small{font-size:11px;color:var(--muted);font-weight:600}
+.score-ring .sum{font-size:14px;line-height:1.85;color:var(--ink-soft)}
+.score-ring .sum b{color:var(--ink)}
+.score-ring .sum .lvl{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.wrongs{margin-top:14px}
+.wrongs h4{margin:0 0 8px;font-size:14.5px}
+.wrong-item{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  background:#fbfcfe;
+}
+.wrong-item .wi-head{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.wrong-item .wi-num{
+  font-weight:700;
+  color:var(--bad);
+  background:var(--bad-soft);
+  border-radius:7px;
+  padding:0 7px;
+  font-variant-numeric:tabular-nums;
+}
+.wrong-item .wi-q{margin:5px 0 6px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.wrong-item .wi-line{font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.wrong-item .wi-line .yours{color:var(--bad)}
+.wrong-item .wi-line .right{color:var(--ok);font-weight:600}
+.empty-note{font-size:14px;color:var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px;line-height:1.8}
+
+.btn-restart{
+  width:100%;
+  margin-top:14px;
+  font:inherit;
+  font-size:15px;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid #cfe6e6;
+  border-radius:13px;
+  padding:12px;
+  cursor:pointer;
+}
+
+@media (min-width:600px){
+  body{font-size:18px}
+  .q-text{font-size:16.5px}
+  .opt{font-size:16px}
+  .hero{padding:22px 22px 24px}
+  .hero h2{font-size:21px}
+}
+
+
+/* ---------- additions ---------- */
+.exempt-badge{
+  flex:0 0 auto;
+  font-size:11px;
+  line-height:1.6;
+  padding:1px 8px;
+  border-radius:999px;
+  background:#fff5e6;
+  color:#8a5a12;
+  border:1px solid #f0dcbe;
+  margin-top:5px;
+  white-space:nowrap;
+}
+.opt.skip{border-color:#e7cfa6;background:#fffaf2}
+.opt.skip .opt-key{background:#f6e6cc;color:#8a5a12}
+.verdict.skip{background:#fff5e6;color:#7a4f0f}
+.hero .reset-btn{
+  margin-top:12px;
+  font:inherit;
+  font-size:13.5px;
+  color:#dff0ef;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:10px;
+  padding:6px 12px;
+  cursor:pointer;
+}
+.hero .reset-btn:active{background:rgba(255,255,255,.2)}
+.hero .note{font-size:13px;line-height:1.85;color:#d8eceb;margin:10px 0 0}
+.opt-t,.q-text{unicode-bidi:plaintext}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand">
+      <span class="brand-kicker">امتحان</span>
+      <h1>برمجة تطبيقات المحمول</h1>
+    </div>
+    <div class="score">
+      <div class="chip"><b id="s-answered">0</b><span>أجبت</span></div>
+      <div class="chip ok"><b id="s-correct">0</b><span>صحيح</span></div>
+      <div class="chip bad"><b id="s-wrong">0</b><span>خطأ</span></div>
+    </div>
+  </div>
+  <div class="progress"><i id="progress-fill"></i></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>امتحان برمجة تطبيقات المحمول — الفرقة الرابعة</h2>
+    <p>الورقة كاملة: اختيار من متعدد وبعدها صح وغلط. تختاري الإجابة ويظهرلك على طول صح ولا غلط، ولو غلطت يبانلك الصحيح. الدرجة في الآخر ومعاها الأسئلة اللي غلطت فيها.</p>
+    <div class="counts">
+      <span id="hero-count-mcq"></span>
+      <span id="hero-count-tf"></span>
+      <span id="hero-count-total"></span>
+    </div>
+    <p class="note">إجاباتك بتتحفظ لوحدها، لو قفلتي الصفحة ورجعتي تكملي من نفس المكان. الأسئلة ٧ و٨ و١٧ في الاختيار من متعدد ملغاة لأن الورقة الأصلية ناقصة فيهم، ومش محسوبة في الدرجة.</p>
+    <button class="reset-btn" id="btn-reset" type="button">ابدأي من الأول</button>
+  </section>
+
+  <div class="section-head">
+    <h3>أولًا: اختيار من متعدد</h3>
+    <span class="rule"></span>
+    <span class="tag" id="tag-mcq"></span>
+  </div>
+  <section id="mcq-list" aria-label="أسئلة الاختيار من متعدد"></section>
+
+  <div class="section-head">
+    <h3>ثانيًا: صح وغلط</h3>
+    <span class="rule"></span>
+    <span class="tag" id="tag-tf"></span>
+  </div>
+  <section id="tf-list" aria-label="عبارات الصح والغلط"></section>
+
+  <div class="final-wrap">
+    <button class="btn-final" id="btn-final" type="button">صحّحي الاختبار كله</button>
+    <p class="hint" id="final-hint">النتيجة تظهر في الآخر، وفيها الأسئلة اللي غلطت فيها.</p>
+    <div class="result" id="result"></div>
+  </div>
+</main>
+
+<script>
+window.__QUIZ__ = {"title":"امتحان برمجة تطبيقات المحمول","subtitle":"امتحان برمجة تطبيقات المحمول — الفرقة الرابعة","mcq":[{"n":1,"q":"ما ناتج تنفيذ الكود التالي void main() { var Z = 2 % 6; print(Z); } :","opts":["0","2","6","-1"],"a":1},{"n":2,"q":"ما ناتج تنفيذ الكود التالي String allNames = \"Ram, Hari, Shyam, Gopal\"; print(allNames.split(\",\")[0]); :","opts":["Ram","Hari","Shyam","Gopal"],"a":0},{"n":3,"q":"ما ناتج تنفيذ الكود التالي String text = \"DART\"; print(text.substring(3, 4)); :","opts":["D","A","R","T"],"a":3},{"n":4,"q":"ما ناتج تنفيذ الكود التالي String name = 'ahMeD'; print(name.toUpperCase()); :","opts":["AHMED","AHMeD","ahmed","Ahmed"],"a":0},{"n":5,"q":"ما ناتج تنفيذ الكود التالي for (int i = 3; i <= 5; i += 4) { print(i); } :","opts":["5","4","3","جميع ما سبق"],"a":2},{"n":6,"q":"ما ناتج تنفيذ الكود التالي double n2 = 12.89; print(n2.round()); :","opts":["12","12.9","13","13.9"],"a":2},{"n":7,"q":"ما ناتج تنفيذ الكود التالي double n1 = 4.9; print(n1.truncate()); :","opts":["0","2","6","-1"],"a":null},{"n":8,"q":"تشبه المصفوفات في لغات البرمجة الأخرى، وتُستخدم لتمثيل مجموعة من العناصر المرتبة................ :","opts":["Ram","Hari","Shyam","Gopal"],"a":null},{"n":9,"q":"في لغة Dart، كل مما يلي يصلح أن يكون اسمًا للمتغيرات ما عدا:","opts":["X1","X_1","null","Name"],"a":2},{"n":10,"q":"ما ناتج تنفيذ الكود التالي var n = \"5\"; print(int.parse(n) + 2); :","opts":["52","\"52\"","7","\"7\""],"a":2},{"n":11,"q":"ما ناتج تنفيذ الكود التالي print((10 / 3).ceil()); :","opts":["3","3.33","3.5","4"],"a":3},{"n":12,"q":"ما ناتج تنفيذ: \"I like Dart and Flutter\".replaceAll(\"Dart\", \"Flutter\")","opts":["I like Flutter and Flutter","I like Dart","I like Dart and Flutter","I like Flutter and Dart"],"a":0},{"n":13,"q":"هذا النوع من البيانات عبارة عن كائن يتم تخزين البيانات فيه على شكل مفتاح وقيمة................ :","opts":["Maps","Lists","Boolean","Numbers"],"a":0},{"n":14,"q":"لغة ................ تُستخدم لتطوير تطبيقات iOS بواسطة Apple:","opts":["C#","Java","Swift","Kotlin"],"a":2},{"n":15,"q":"اللغة التي أعلنتها شركة جوجل رسميًا لتطوير تطبيقات Android هي:","opts":["Dart","Java","Kotlin","Swift"],"a":2},{"n":16,"q":"تم تطوير تطبيقات مثل Facebook و Instagram و Skype من خلال إطار:","opts":["React Native","Ionic","Xamarin","Flutter"],"a":0},{"n":17,"q":"تُستخدم لغة ................ في تطوير تطبيقات الويب والألعاب حيث تدعمها منصة Unity3D:","opts":["D","A","R","T"],"a":null},{"n":18,"q":"ما ناتج تنفيذ الكود التالي String name = 'ahMeD'; print(name.toUpperCase()); :","opts":["AHMED","AHMeD","ahmed","Ahmed"],"a":0},{"n":19,"q":"ما ناتج تنفيذ الكود التالي for (int i = 3; i <= 5; i += 4) { print(i); } :","opts":["5","4","3","جميع ما سبق"],"a":2},{"n":20,"q":"ما ناتج تنفيذ الكود التالي double n2 = 12.89; print(n2.round()); :","opts":["12","12.9","13","13.9"],"a":2},{"n":21,"q":"ما ناتج تنفيذ الكود التالي double n1 = 4.9; print(n1.truncate()); :","opts":["5","0.9","4","5.9"],"a":2},{"n":22,"q":"ما ناتج تنفيذ الكود التالي print(max(-1, -2)); :","opts":["-1","2","10","-2"],"a":0},{"n":23,"q":"تشبه المصفوفات في لغات البرمجة الأخرى، وتُستخدم لتمثيل مجموعة من العناصر المرتبة................ :","opts":["Boolean","Numbers","Lists","Strings"],"a":2},{"n":24,"q":"تعطي هذه الدالة قيمة السقف للرقم المحدد، وهي أصغر عدد صحيح أكبر من أو يساوي الرقم................ :","opts":["Floor()","Ceil()","Remainder()","Abs()"],"a":1},{"n":25,"q":"العبارة ................ تُستخدم لإيقاف الحلقة التكرارية عندما يتحقق شرط معين:","opts":["Continue","Exit","End","Break"],"a":3},{"n":26,"q":"تُستخدم دالة ................ لاستبدال كل السلاسل الفرعية التي تطابق النمط المحدد بقيمة معينة:","opts":["replaceAll()","substring()","codeUnitAt()","split()"],"a":0},{"n":27,"q":"في لغة الـ Dart، الدوال يتم تعريفها وتصميمها خارج دالة ................ ويتم استدعاؤها داخلها:","opts":["Def main()","Sub main()","void main()","Run main()"],"a":2},{"n":28,"q":"تقارن دالة compareTo() القيمة بأرقام أخرى، وتعطي هذه الدالة القيمة ................ إذا كانت القيم متساوية:","opts":["1","0","-1","2"],"a":1},{"n":29,"q":"تُستخدم دالة ................ لإزالة المسافات البيضاء أو الفراغات في يسار السلسلة النصية:","opts":["trim()","trimLeft()","trimRight()","split()"],"a":1},{"n":30,"q":"يمكن تعريف المتغيرات باستخدام كلمة ................ حيث يقوم الـ compiler بمعرفة النوع من القيمة المسندة:","opts":["Dim","Int","Double","Var"],"a":3},{"n":31,"q":"في لغة Dart، كل مما يلي يصلح أن يكون اسمًا للمتغيرات ما عدا:","opts":["X1","X_1","null","Name"],"a":2},{"n":32,"q":"ما ناتج تنفيذ الكود التالي var n = \"5\"; print(int.parse(n) + 2); :","opts":["52","\"52\"","7","\"7\""],"a":2},{"n":33,"q":"ما ناتج تنفيذ الكود التالي print((10 / 3).ceil()); :","opts":["3","3.33","3.5","4"],"a":3},{"n":34,"q":"ما ناتج تنفيذ الكود التالي: \"I like Dart and Flutter\".replaceAll(\"Dart\", \"Flutter\")","opts":["I like Flutter and Flutter","I like Dart","I like Dart and Flutter","I like Flutter and Dart"],"a":0},{"n":35,"q":"هذا النوع من البيانات عبارة عن كائن يتم تخزين البيانات فيه على شكل مفتاح وقيمة................ :","opts":["Maps","Lists","Boolean","Numbers"],"a":0},{"n":36,"q":"لغة ................ تُستخدم لتطوير تطبيقات iOS بواسطة Apple:","opts":["C#","Java","Swift","Kotlin"],"a":2},{"n":37,"q":"اللغة التي أعلنتها شركة جوجل رسميًا لتطوير تطبيقات Android هي:","opts":["Dart","Java","Kotlin","Swift"],"a":2},{"n":38,"q":"تم تطوير تطبيقات مثل Facebook و Instagram و Skype من خلال إطار:","opts":["React Native","Ionic","Xamarin","Flutter"],"a":0},{"n":39,"q":"تُستخدم لغة ................ في تطوير تطبيقات الويب والألعاب حيث تدعمها منصة Unity3D:","opts":["C++","C#","Java","Dart"],"a":1},{"n":40,"q":"ما ناتج تنفيذ الكود التالي: dynamic a = 5.5; print(a); a = \"flutter\"; a = 100;","opts":["5.5","Flutter","100","6"],"a":0},{"n":41,"q":"ما ناتج تنفيذ الكود التالي: double a = 1.5; print(--a);","opts":["0","0.5","1","2"],"a":1},{"n":42,"q":"ما ناتج تنفيذ الكود التالي: int userid = 123; int userpin = 123; print((userid == 123)!= (userpin == 456));","opts":["NotFalse","NotTrue","false","true"],"a":3},{"n":43,"q":"ما ناتج تنفيذ الكود التالي: var num = 5; print(num is! String); print(num is String);","opts":["true false","false true","false ثم true","true ثم false"],"a":2},{"n":44,"q":"ما ناتج تنفيذ الكود التالي: import 'dart:math'; print(max(8, 9));","opts":["4","5","8","9"],"a":3},{"n":45,"q":"ما ناتج تنفيذ الكود التالي: int total = 0; for (int i=1; i<=5; i++) { total = total + i; } print(\"$total\");","opts":["$total","15","1","10"],"a":1},{"n":46,"q":"ما ناتج تنفيذ الكود التالي String address1 = \"Ahmed\"; print(\"${address1.toLowerCase()}\"); :","opts":["AhmEd","Ahmed","ahmed","AhmeD"],"a":2},{"n":47,"q":"وسيلة تعليمية تُستخدم في الكثير من المدارس لمساعدة الطلاب على متابعة مهامهم الأكاديمية................ :","opts":["البيانات","الهواتف الذكية","نظام التشغيل","الطابعة"],"a":1},{"n":48,"q":"التعلم الذي يتيح إمكانية التنقل لدى المتعلم باستخدام الأجهزة المحمولة باليد................ :","opts":["التعلم الثابت","التعلم التقليدي","التعلم المتنقل","التعليم الإلكتروني"],"a":2},{"n":49,"q":"يتم من خلالها ربط جميع محتويات الهاتف ببعضها وتحديد عمل كل منها................ :","opts":["الكاميرا","الذاكرة العشوائية","اللوحة الأم","المعالج"],"a":2},{"n":50,"q":"تُستخدم ................ بشكل أساسي عند القيام بعمليات طويلة ويتم تنفيذها في الخلفية:","opts":["مزودات المحتوى","الخدمات","النشاطات","مستقبلات البث"],"a":1},{"n":51,"q":"نظام ................ هو نظام خاص بالأجهزة الذكية الصادرة عن شركة Apple:","opts":["Linux","Android","IOS","Windows"],"a":2},{"n":52,"q":"يمكن تصنيف تطبيقات الهاتف حسب التقنية المستخدمة في عملية الترميز عند إنشائها إلى ................ أنواع:","opts":["ثلاثة","أربعة","خمسة","ستة"],"a":0},{"n":53,"q":"في ................ يتم تصميم التطبيق للعمل على نوع محدد من المنصات وأنظمة التشغيل:","opts":["Hybrid Apps","Web Apps","Native Apps","Windows Apps"],"a":2},{"n":54,"q":"من ................ تطبيقات الويب أنها سهلة في البناء حيث إنها تُبنى بنفس طريقة بناء الموقع الإلكتروني:","opts":["إيجابيات","سلبيات","خطوات تصميم","أساسيات"],"a":0},{"n":55,"q":"ما ناتج تنفيذ الكود التالي var list = [1, 2, 3]; print(list[1]); :","opts":["1","2","3","خطأ لأن الفهرس يبدأ من 1"],"a":1},{"n":56,"q":"ما ناتج تنفيذ الكود التالي String text = \"I love Egypt\"; print(\"${text.substring(7)}\"); :","opts":["I love Egypt","I love","e Egypt","Egypt"],"a":3},{"n":57,"q":"ما ناتج تنفيذ الكود التالي var a = 10; print(a is int); :","opts":["Error","int","False","True"],"a":3},{"n":58,"q":"دالة ................ تُستخدم لإزالة المسافات البيضاء أو الفراغات في يمين السلسلة النصية:","opts":["trimRight()","Trim()","trimLeft()","Remove()"],"a":0},{"n":59,"q":"دالة ................ تُستخدم لتحويل العدد إلى عدد عشري:","opts":["toInt()","toDouble()","Truncate()","Parse()"],"a":1},{"n":60,"q":"تتميز خدمة WAP عن Web في أنها................ :","opts":["مصممة لتناسب شاشات الأجهزة المحمولة","مخصصة فقط للحواسيب المكتبية","لا يمكنها الوصول للإنترنت","تستخدم فقط لإرسال البريد الإلكتروني"],"a":0},{"n":61,"q":"خاصية ................ من الخدمات التي تساعد على تبادل الملفات والمعلومات لاسلكيًا بين الأجهزة القريبة:","opts":["SMS","Bluetooth","WAP","GPRS"],"a":1},{"n":62,"q":"خدمة ................ تعمل على إرسال واستقبال الرسائل المصورة والصوتية والفيديو بمحتوى يصل إلى 100 كيلوبايت:","opts":["الويب","البلوتوث","الوسائط المتعددة","المراسلة الفورية"],"a":2},{"n":63,"q":"تُعتبر ................ حلقة الوصل بين تطبيق الموبايل ونظام التشغيل وتُستخدم لاستقبال الرسائل التي يبثها نظام التشغيل أو التطبيق:","opts":["النشاطات","الخدمات","مستقبلات البث","مزود المحتوى"],"a":2},{"n":64,"q":"المعطيات والمدخلات التي يقوم المبرمج بعملية تجهيز التطبيق وفقًا لها تُسمى................ :","opts":["الأوامر والتوجيهات","الخوارزميات","لغات البرمجة","العمليات التنفيذية"],"a":1},{"n":65,"q":"ما ناتج تنفيذ الكود التالي for (int i = 3; i <= 20; i += 2) { } print(i); :","opts":["3","19","20","21"],"a":3},{"n":66,"q":"ما ناتج تنفيذ الكود التالي: Random random = new Random(); int randomNumber1 = random.nextInt(10) + 1; (القيم الممكنة من):","opts":["0","10","1 إلى 10","-1"],"a":2},{"n":67,"q":"هي عبارة عن الحركات والأوامر التي يقوم التطبيق بتنفيذها وفقًا لما تم كتابته في الخوارزمية................ :","opts":["الخوارزميات","أنظمة التشغيل","لغات البرمجة","العمليات التنفيذية"],"a":3},{"n":68,"q":"نظام ................ عبارة عن مجموعة من الأوامر والتعليمات التي تعمل معًا لإدارة الهاتف ومكوناته المختلفة:","opts":["الهاتف الذكي","القراءة","الأمن","الكتابة"],"a":0},{"n":69,"q":"ما ناتج تنفيذ الكود التالي void main() { print(\"Hello \\nWorld\"); } :","opts":["HelloWorld","Hello World","Hello worldd","Hellow World"],"a":1},{"n":70,"q":"ما ناتج تنفيذ الكود التالي bool isMarried = false; print(\"Married: $isMarried\"); :","opts":["Married: True","Married false","Married: false","Married: true"],"a":2},{"n":71,"q":"ما ناتج تنفيذ الكود التالي var c = 3.9; print(\"${c.floor()}\"); :","opts":["1","5","4","3"],"a":3},{"n":72,"q":"ما ناتج تنفيذ الكود التالي double n1 = 9.5; var value = n1.truncate(); print(\"Output= ${value}\"); :","opts":["Output= 9.2","Output= 9.5","Output= 10","Output= 9"],"a":3},{"n":73,"q":"ما ناتج تنفيذ الكود التالي int a = 2; int b = 5; var h = b ~/ a; print(\"$h\"); :","opts":["0.5","2","2.5","3"],"a":1}],"tf":[{"n":1,"s":"خدمة البلوتوث تربط مجموعة من أجهزة الاتصال المحمولة مع بعضها البعض بروابط بعيدة المدى.","a":false},{"n":2,"s":"تخطيط الصفحة بشكل مدروس يزيد من فاعلية العناصر بداخل الصفحة ويجعل المعلومات المكتوبة سهلة القراءة.","a":true},{"n":3,"s":"تمثل الخوارزميات الحروف والرموز المستخدمة في البرمجة.","a":false},{"n":4,"s":"الأوامر والتوجيهات هي عبارة عن الحركات والأوامر التي يقوم التطبيق بتنفيذها وفقًا لما تم كتابته في الخوارزمية.","a":true},{"n":5,"s":"تشكل الألعاب أكثر من 60% من نوعية التطبيقات الموجودة على متاجر الهواتف الذكية المختلفة.","a":true},{"n":6,"s":"تمثل النشاطات في تطبيقات الأندرويد حلقة الوصل بين التطبيق ونظام التشغيل (عبر واجهة المستخدم والتفاعل).","a":true},{"n":7,"s":"لا تحتاج تطبيقات الويب تحديد نظام معين من أنظمة التشغيل.","a":true},{"n":8,"s":"Xcode هي البيئة المخصصة لبناء تطبيقات الـ iOS.","a":true},{"n":9,"s":"تستخدم لغة الـ Dart مترجم بخاصية Hot Reload الذي يقوم بعرض تغييرات الكود بشكل لحظي دون توقف.","a":true},{"n":10,"s":"تستخدم العبارة is في لغة الـ Dart للتحقق من نوع متغير معين.","a":true},{"n":11,"s":"الخرائط (Maps) هي نوع من البيانات عبارة عن كائن يتم تخزين البيانات فيه على شكل مفتاح وقيمة.","a":true},{"n":12,"s":"من خلال كلمة dynamic يمكن تغيير نوع المتغير وقت التنفيذ.","a":true},{"n":13,"s":"المعامل ~/ يُستخدم لقسمة الأعداد ويكون الناتج عددًا عشريًا.","a":false},{"n":14,"s":"العبارة break تستخدم لإيقاف الحلقة التكرارية عندما يتحقق شرط معين.","a":true},{"n":15,"s":"تمثل النشاطات في تطبيقات الأندرويد حلقة الوصل بين التطبيق ونظام التشغيل (عبر واجهة المستخدم والتفاعل).","a":true},{"n":16,"s":"لا تحتاج تطبيقات الويب تحديد نظام معين من أنظمة التشغيل.","a":true},{"n":17,"s":"Xcode هي البيئة المخصصة لبناء تطبيقات الـ iOS.","a":true},{"n":18,"s":"تستخدم لغة الـ Dart مترجم بخاصية Hot Reload الذي يقوم بعرض تغييرات الكود بشكل لحظي دون توقف.","a":true},{"n":19,"s":"تستخدم العبارة is في لغة الـ Dart للتحقق من نوع متغير معين.","a":true},{"n":20,"s":"الخرائط (Maps) هي نوع من البيانات عبارة عن كائن يتم تخزين البيانات فيه على شكل مفتاح وقيمة.","a":true},{"n":21,"s":"من خلال كلمة dynamic يمكن تغيير نوع المتغير وقت التنفيذ.","a":true},{"n":22,"s":"المعامل ~/ يُستخدم لقسمة الأعداد ويكون الناتج عددًا عشريًا.","a":false},{"n":23,"s":"العبارة break تستخدم لإيقاف الحلقة التكرارية عندما يتحقق شرط معين.","a":true},{"n":24,"s":"العبارة continue تستخدم لاستبعاد (تخطي) شرط أو تكرار معين من الحلقة التكرارية.","a":true},{"n":25,"s":"تستخدم الجملة try-catch لتجنب الوقوع في حالات فشل البرنامج عند ورود خطأ.","a":true},{"n":26,"s":"التطبيقات الأصلية (Native Apps) يمكن بناؤها باستخدام برنامج Android Studio.","a":true},{"n":27,"s":"من أكثر الخصائص التي يتميز بها التعلم بالهاتف النقال هو قدرته على خلق بيئة تعلم تعاونية.","a":true},{"n":28,"s":"يحتوي الهاتف الذكي على نفس مكونات جهاز الكمبيوتر من الناحية المادية.","a":true},{"n":29,"s":"يتم من خلال الشاشة ربط جميع محتويات الهاتف ببعضها وتحديد عمل كل منها.","a":false},{"n":30,"s":"عند تصميم واجهة مستخدم تطبيقات الهواتف الذكية يُنصح بمراعاة حجم العناصر إلى حجم الشاشة.","a":true},{"n":31,"s":"يجب مراعاة موضع اليدين على الشاشة الخاصة بتطبيقات الموبايل عند تصميم واجهة المستخدم.","a":true},{"n":32,"s":"تعرف لغات البرمجة بأنها منظومة الرموز والنصوص التي تُكتب فيها التطبيقات.","a":true},{"n":33,"s":"قبل أن تبدأ عملية برمجة تطبيق نظام التشغيل لابد من تحديد الهدف من التطبيق وتصنيف نوعه.","a":true},{"n":34,"s":"يمكن استخدام الرسائل القصيرة (SMS) في العملية التعليمية لأداء مهام عديدة.","a":true},{"n":35,"s":"لا يتسم التعلم بالهواتف النقالة بالتفاعلية في عملية التعلم.","a":false},{"n":36,"s":"يُعد نظام التشغيل (IOS) من الأنظمة غير مفتوحة المصدر والتي أنتجتها شركة جوجل عام 2008.","a":false},{"n":37,"s":"يتم تصميم التطبيقات الأصلية للعمل على نوع محدد من المنصات وأنظمة التشغيل.","a":true},{"n":38,"s":"التطبيقات الهجينة هي تطبيقات ويب وتظهر كأنها تطبيقات أصلية.","a":true},{"n":39,"s":"تحتاج التطبيقات الأصلية دائمًا للاتصال بالإنترنت لكي تعمل بشكل صحيح.","a":false},{"n":40,"s":"إطار Native Script هو إطار عمل مجاني ومفتوح المصدر.","a":true},{"n":41,"s":"لا يوجد في التطبيقات الأصلية أيقونة خاصة بالتطبيق ليتم تشغيله.","a":false},{"n":42,"s":"لا يحتاج تصميم تطبيق هجين وقتًا طويلًا.","a":true},{"n":43,"s":"لغة الجافا سكريبت تدعمها كافة المتصفحات وتستطيع ترجمة أوامرها وعرضها بسهولة.","a":true},{"n":44,"s":"يحتاج المستخدم لمتجر التطبيقات عند الرغبة في تحديث تطبيقات الويب.","a":false},{"n":45,"s":"لا تدعم لغة Java مفهوم البرمجة الكائنية التوجه (Object-Oriented).","a":false},{"n":46,"s":"يستخدم Light Sensor لمعرفة نسبة الإضاءة في الغرفة.","a":true},{"n":47,"s":"من العناصر الأساسية في تطبيقات الأندرويد مزودو المحتوى (Content Providers).","a":true},{"n":48,"s":"ناتج تنفيذ السطر التالي: print(\"Hello Dart\".substring(1, 5)); هو كلمة Hello.","a":false},{"n":49,"s":"ناتج تنفيذ الدالة pow(2, 3) في لغة الدارت هو 8.","a":true},{"n":50,"s":"تتيح أداة GridView إنشاء طبقة من الأدوات من خلال وضعها فوق بعضها البعض.","a":false},{"n":51,"s":"Navigation Drawer تسمح للمستخدمين بالانتقال إلى صفحات مختلفة من تطبيقك.","a":true},{"n":52,"s":"يتضمن التعلم بالأجهزة الذكية أربعة أبعاد على الأقل وهي التنقل والمكان والشخصية والدافعية.","a":true},{"n":53,"s":"تطبيقات الهواتف الذكية عبارة عن هاتف متنقل يقدم قدرات حسابية واتصالية أكثر تقدمًا من الهواتف العادية.","a":false},{"n":54,"s":"تسيطر شركة أبل وجوجل على نحو 30% من حجم السوق ومستخدمي تطبيقات الهواتف الذكية.","a":false},{"n":55,"s":"خدمة الويب هي عبارة عن بيئة استخدام مجموعة قواعد اتصال تختص بأجهزة الاتصال السلكية.","a":false},{"n":56,"s":"تتميز التطبيقات الهجينة بالقوة من حيث درجة الأمان وصعوبة اختراقها بسهولة.","a":false},{"n":57,"s":"من الصعب الاعتماد على لغة الجافا سكريبت عند تأسيس تطبيق خاص بمؤسسات كبيرة بسبب مشاكل الأمان.","a":true},{"n":58,"s":"يمكن تحويل أكواد لغة Kotlin إلى أكواد بلغة Objective-C بكل سهولة.","a":false},{"n":59,"s":"تتميز لغة Kotlin بأنها اللغة الأساسية في تطوير التطبيقات التي تعمل بنظام الـ iOS.","a":false},{"n":60,"s":"تعتبر لغة الـ Dart من أقدم اللغات وتتميز بأنها قوية جدًا ومرنة.","a":false},{"n":61,"s":"تعتبر لغة سويفت Swift هي اللغة المستخدمة في بناء أشهر إطار وهو إطار فلاتر Flutter.","a":false},{"n":62,"s":"للعمل على لغة الـ Dart نحتاج إلى الأداة Dart SDK فقط.","a":false},{"n":63,"s":"تتمتع الهواتف الذكية بقدرات أقل تقدمًا مقارنة بالهواتف المحمولة التقليدية.","a":false},{"n":64,"s":"يتضمن التعلم بالأجهزة الذكية بعدًا واحدًا على أقل تقدير وهو التنقل.","a":true},{"n":65,"s":"من المبادئ الرئيسية لتصميم تطبيقات الهواتف الذكية التركيز على الأهداف الفرعية للمستخدم.","a":false},{"n":66,"s":"من أهم خصائص التعلم بالهاتف النقال أنه لا يتكيف مع حاجات التلاميذ.","a":false},{"n":67,"s":"يُعرف التراسل الفوري بأنه مجموعة من التطبيقات التي تمكن المستخدمين بالتواصل النصي أو الصوتي فقط.","a":false},{"n":68,"s":"خدمة الوسائط المتعددة هي خدمة إرسال واستقبال الرسائل المصورة والنصية أو الملفات الصوتية والفيديو.","a":true},{"n":69,"s":"خدمة الرسائل القصيرة هي عبارة عن بيئة استخدام مجموعة قواعد اتصال تختص بأجهزة الاتصال اللاسلكية.","a":false},{"n":70,"s":"لا يمكن استخدام الهاتف النقال في أي وقت وأي مكان عند حاجة المتعلم إلى استخدامه.","a":false},{"n":71,"s":"من مجالات تطبيقات الأجهزة الذكية التطبيقات المساعدة لأصحاب الهمم.","a":true},{"n":72,"s":"انتشرت الأجهزة القابلة للارتداء لمتابعة الحالة الصحية للمستخدمين عبر المستشعرات.","a":true},{"n":73,"s":"تتكون تطبيقات الأندرويد من ثلاثة عناصر أساسية لكل منها دورها الخاص.","a":false},{"n":74,"s":"تعمل دالة Remainder() على تحويل الرقم إلى عدد كسري.","a":false},{"n":75,"s":"من قواعد تسمية المتغيرات في لغة Dart أنه يمكن تسمية متغيرين بنفس الاسم.","a":false},{"n":76,"s":"المعاملات الشرطية في لغة Dart هي معاملات تساعد على التحقق من شروط معينة أو الشروط المنطقية.","a":true},{"n":77,"s":"تستخدم الدالة trimRight() لإزالة المسافات البيضاء أو الفراغات في يسار السلسلة النصية.","a":false},{"n":78,"s":"تعتبر نظم التشغيل الخاصة بالهواتف الذكية برمجيات مصغرة لتشغيل الهواتف الذكية.","a":true},{"n":79,"s":"من خطوات احتراف تطوير تطبيقات الجوال التعرف على أنواع التطبيقات.","a":true},{"n":80,"s":"لا تختلف طريقة عمل تطبيقات الويب عن التطبيقات الأصلية.","a":false},{"n":81,"s":"التطبيقات الهجينة هي مزيج من التطبيق الأصلي وتطبيق الويب.","a":true},{"n":82,"s":"من سلبيات تطبيقات الويب أنها أسرع من التطبيقات الأصلية.","a":false},{"n":83,"s":"من إيجابيات التطبيقات الأصلية أنها تعتمد على واجهة نظام التشغيل الأساسي فتكون أسهل وأكثر فاعلية.","a":true},{"n":84,"s":"في التطبيقات الأصلية يكون من الصعب الصيانة والتعديل حيث يحتاج المبرمج إلى رفع نسخة معدلة إلى المتجر.","a":true},{"n":85,"s":"لا تعمل التطبيقات الهجينة على كافة الأجهزة.","a":false},{"n":86,"s":"التطبيقات الهجينة أكثر تكلفة من تطبيقات الويب.","a":true},{"n":87,"s":"تُعد لغة الجافا بمثابة أول لغة برمجة رسمية تم استخدامها في تطوير تطبيقات الهواتف الذكية.","a":true},{"n":88,"s":"يتم استخدام لغة الجافا سكريبت في تصميم التطبيقات الهجينة.","a":true},{"n":89,"s":"لا يمكن تحويل أكواد لغة Kotlin إلى أكواد Java بكل سهولة.","a":false},{"n":90,"s":"يسمح Intel XDK للمطور بالقيام بإنشاء تطبيقات عبر الأنظمة الأساسية لمختلف المتاجر المتاحة.","a":true},{"n":91,"s":"يمكن تثبيت تطبيقات الويب من متجر التطبيقات مثل Play Store و App Store.","a":false},{"n":92,"s":"من الصعب اختراق الهواتف التي صُممت بلغة Swift بسبب توفر نظام الحماية والأمان.","a":true},{"n":93,"s":"تستخدم النشاطات عند القيام بعمليات طويلة ويتم تنفيذها في الخلفية دون تعطيل الواجهة الرئيسية.","a":false},{"n":94,"s":"تشكل الألعاب أكثر من 50% من التطبيقات الموجودة على الهواتف الذكية.","a":true},{"n":95,"s":"التطبيقات الهجينة هي تطبيقات ويب تعمل كأنها تطبيقات أصلية ويمكن أن تعمل في وضع عدم الاتصال بالإنترنت.","a":true},{"n":96,"s":"العمليات التنفيذية هي القاعدة الأساسية التي يقوم عليها بالكامل تطبيقات نظم تشغيل الهواتف الذكية وتتخذ النظام العشري لكتابة الأوامر.","a":false},{"n":97,"s":"من عيوب Xamarin أن تكلفته ضخمة للترخيص التجاري.","a":true},{"n":98,"s":"لغة JavaScript تستخدم لإنشاء تطبيقات هجينة تعمل على أي نظام تشغيل.","a":true},{"n":99,"s":"من مميزات الهاتف النقال: جذب الطلاب وزيادة الدافعية والتزام الطلاب للتعلم بالإضافة إلى حل مشكلة تسرب الطلاب من المدارس.","a":true},{"n":100,"s":"تطبيقات الويب يمكنها الوصول الكامل لجميع مستشعرات الجهاز مثل الكاميرا والبلوتوث بدون قيود.","a":false},{"n":101,"s":"إطار Native Script يمكنه إنشاء تطبيقات أصلية لأجهزة الأندرويد و iOS.","a":true},{"n":102,"s":"إطار Flutter ينتج نفس واجهة المستخدم بنفس الكود على منصات مختلفة.","a":true},{"n":103,"s":"تسمح تقنية GPRS للهواتف النقالة بالدخول إلى الإنترنت بسرعة فائقة واستقبال البيانات وتخزينها واسترجاعها.","a":true},{"n":104,"s":"تطبيق Native يعمل تلقائيًا عبر متصفح الويب الموجود ضمن التطبيقات الأساسية للنظام.","a":false},{"n":105,"s":"الهاتف الذكي هو عبارة عن هاتف متنقل يمتلك قدرات متقدمة عن الهواتف المتنقلة العادية.","a":true},{"n":106,"s":"التطبيقات التعليمية والكتب يمكن من خلالها كتابة محتوى وتنفيذ فيديوهات وتصميم صور.","a":true},{"n":107,"s":"لغة HTML5 مناسبة لإنشاء واجهات ويب على الهواتف الذكية وتدعم أحجام مختلفة للشاشات.","a":true},{"n":108,"s":"الدالة floor() تقرب الرقم في الاتجاه الأعلى.","a":false},{"n":109,"s":"يمكن من خلال نظام التشغيل ربط جميع محتويات الهاتف ببعضها وتحديد عمل كل منها.","a":false},{"n":110,"s":"يمكن تحويل أي موقع ويب لتطبيق هاتف بدون الحاجة إلى تغيير في النظام أو الترميز من جديد وبدون تكلفة.","a":true},{"n":111,"s":"تعتمد تطبيقات الويب على لغات HTML5 - JAVASCRIPT - OBJECTIVE C - PHP - CSS.","a":false},{"n":112,"s":"لغة الـ C++ من اللغات القوية التي تدعم أنظمة تشغيل متعددة مثل Linux و Windows.","a":true},{"n":113,"s":"يمكن الاعتماد على لغة الجافا سكريبت في إنشاء تطبيق خاص بمؤسسات كبيرة.","a":false},{"n":114,"s":"يمكن من خلال إطار العمل Ionic تطوير البرنامج أكثر من مرة بحيث يدعم كافة المنصات.","a":false},{"n":115,"s":"تستخدم دالة substring لقص جزء من البيانات النصية المدخلة.","a":true},{"n":116,"s":"Xcode هو بيئة العمل المخصصة لبناء تطبيقات الأندرويد.","a":false},{"n":117,"s":"تستخدم الجملة import dart:io لكي نتمكن من التعامل مع جمل الإدخال في لغة الـ Dart.","a":true},{"n":118,"s":"تستخدم جملة For للشرط المغلق أي الشرط الذي يأخذ قيمة محددة.","a":false},{"n":119,"s":"تطبيقات الويب تتفاعل مع الأجزاء الفيزيائية من الهاتف كالكاميرا والموقع بشكل كامل.","a":false}]};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.__QUIZ__;
+  var LETTERS = ["أ", "ب", "ج", "د"];
+  var STORE = "mobile-apps-exam-2026-v1";
+  var mcq = DATA.mcq;
+  var tf = DATA.tf;
+  var scoredMcq = mcq.filter(function (q) { return q.a !== null; });
+  var TOTAL = scoredMcq.length + tf.length;
+
+  var elAnswered = document.getElementById("s-answered");
+  var elCorrect = document.getElementById("s-correct");
+  var elWrong = document.getElementById("s-wrong");
+  var elFill = document.getElementById("progress-fill");
+  var mcqWrap = document.getElementById("mcq-list");
+  var tfWrap = document.getElementById("tf-list");
+  var btnFinal = document.getElementById("btn-final");
+  var btnReset = document.getElementById("btn-reset");
+  var resultBox = document.getElementById("result");
+  var hintEl = document.getElementById("final-hint");
+
+  var stats = { answered: 0, correct: 0, wrong: 0 };
+  var mcqState = [];
+  var tfState = [];
+  var saved = { mcq: {}, tf: {} };
+
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        saved.mcq = parsed.mcq || {};
+        saved.tf = parsed.tf || {};
+      }
+    }
+  } catch (e) { saved = { mcq: {}, tf: {} }; }
+
+  function persist() {
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  function refreshStats() {
+    elAnswered.textContent = stats.answered;
+    elCorrect.textContent = stats.correct;
+    elWrong.textContent = stats.wrong;
+    elFill.style.width = Math.min(100, (stats.answered / TOTAL) * 100) + "%";
+    if (stats.answered >= TOTAL) {
+      hintEl.textContent = "جاوبتي على كل الأسئلة — اضغطي الزرار تشوفي نتيجتك.";
+    } else {
+      hintEl.textContent = "النتيجة تظهر في الآخر، وفيها الأسئلة اللي غلطت فيها.";
+    }
+  }
+
+  function makeCard(number, text, exempt) {
+    var art = document.createElement("article");
+    art.className = "q" + (exempt ? " exempt" : "");
+
+    var head = document.createElement("div");
+    head.className = "q-head";
+
+    var num = document.createElement("span");
+    num.className = "q-num";
+    num.textContent = number;
+
+    var p = document.createElement("p");
+    p.className = "q-text";
+    p.textContent = text;
+
+    head.appendChild(num);
+    head.appendChild(p);
+
+    if (exempt) {
+      var badge = document.createElement("span");
+      badge.className = "exempt-badge";
+      badge.textContent = "ملغى";
+      head.appendChild(badge);
+    }
+
+    art.appendChild(head);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    art.appendChild(opts);
+
+    var verdict = document.createElement("div");
+    verdict.className = "verdict";
+    verdict.setAttribute("aria-live", "polite");
+    art.appendChild(verdict);
+
+    return { art: art, opts: opts, verdict: verdict };
+  }
+
+  function optionButton(keyText, label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+
+    if (keyText) {
+      var key = document.createElement("span");
+      key.className = "opt-key";
+      key.textContent = keyText;
+      b.appendChild(key);
+    }
+
+    var t = document.createElement("span");
+    t.className = "opt-t";
+    t.textContent = label;
+
+    var mark = document.createElement("span");
+    mark.className = "opt-mark";
+    mark.setAttribute("aria-hidden", "true");
+
+    b.appendChild(t);
+    b.appendChild(mark);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  /* ---------------- multiple choice ---------------- */
+
+  function applyMcq(st) {
+    var item = st.item, buttons = st.buttons, card = st.card, i = st.picked;
+
+    if (item.a === null) {
+      buttons.forEach(function (b) { b.classList.add("muted"); b.disabled = true; });
+      buttons[i].classList.remove("muted");
+      buttons[i].classList.add("skip");
+      card.art.classList.add("locked", "done");
+      card.verdict.className = "verdict skip show";
+      card.verdict.textContent = "السؤال ده ملغى ومش محسوب في الدرجة — الاختيارات فيه ناقصة في الورقة الأصلية.";
+      return;
+    }
+
+    st.ok = i === item.a;
+
+    buttons.forEach(function (b, j) {
+      b.classList.add("muted");
+      b.disabled = true;
+      if (j === item.a) {
+        b.classList.remove("muted");
+        b.classList.add("correct");
+        b.querySelector(".opt-mark").textContent = "✓";
+      }
+      if (j === i && !st.ok) {
+        b.classList.remove("muted");
+        b.classList.add("wrong");
+        b.querySelector(".opt-mark").textContent = "✕";
+      }
+    });
+
+    card.art.classList.add("locked", "done");
+
+    if (st.ok) {
+      card.verdict.className = "verdict good show";
+      card.verdict.textContent = "إجابة صحيحة ✓";
+    } else {
+      card.verdict.className = "verdict bad show";
+      card.verdict.textContent = "إجابة خاطئة — الصحيح: " + LETTERS[item.a] + ". " + item.opts[item.a];
+    }
+
+    stats.answered += 1;
+    if (st.ok) stats.correct += 1; else stats.wrong += 1;
+    refreshStats();
+  }
+
+  function buildMcq() {
+    mcqWrap.innerHTML = "";
+    mcqState = [];
+
+    mcq.forEach(function (item) {
+      var st = { item: item, answered: false, ok: false, picked: -1, buttons: null, card: null };
+      var card = makeCard(item.n, item.q, item.a === null);
+      st.card = card;
+
+      var buttons = item.opts.map(function (label, i) {
+        return optionButton(LETTERS[i], label, function () {
+          if (st.answered) return;
+          st.answered = true;
+          st.picked = i;
+          saved.mcq[item.n] = i;
+          persist();
+          applyMcq(st);
+        });
+      });
+
+      buttons.forEach(function (b) { card.opts.appendChild(b); });
+      st.buttons = buttons;
+      mcqState.push(st);
+      mcqWrap.appendChild(card.art);
+
+      var was = saved.mcq[item.n];
+      if (typeof was === "number" && was >= 0 && was < item.opts.length) {
+        st.answered = true;
+        st.picked = was;
+        applyMcq(st);
+      }
+    });
+  }
+
+  /* ---------------- true / false ---------------- */
+
+  function applyTf(st) {
+    var item = st.item, buttons = st.buttons, card = st.card;
+    var picked = st.picked;
+
+    st.ok = picked === item.a;
+
+    buttons.forEach(function (b, j) {
+      b.classList.add("muted");
+      b.disabled = true;
+      if (j === (item.a ? 0 : 1)) {
+        b.classList.remove("muted");
+        b.classList.add("correct");
+        b.querySelector(".opt-mark").textContent = "✓";
+      }
+      if (j === (picked ? 0 : 1) && !st.ok) {
+        b.classList.remove("muted");
+        b.classList.add("wrong");
+        b.querySelector(".opt-mark").textContent = "✕";
+      }
+    });
+
+    card.art.classList.add("locked", "done");
+
+    if (st.ok) {
+      card.verdict.className = "verdict good show";
+      card.verdict.textContent = "إجابة صحيحة ✓";
+    } else {
+      card.verdict.className = "verdict bad show";
+      card.verdict.textContent = "إجابة خاطئة — الصح: " + (item.a ? "صح" : "غلط") + ".";
+    }
+
+    stats.answered += 1;
+    if (st.ok) stats.correct += 1; else stats.wrong += 1;
+    refreshStats();
+  }
+
+  function buildTf() {
+    tfWrap.innerHTML = "";
+    tfState = [];
+
+    tf.forEach(function (item) {
+      var st = { item: item, answered: false, ok: false, picked: null, buttons: null, card: null };
+      var card = makeCard(item.n, item.s, false);
+      st.card = card;
+      card.opts.classList.add("tf");
+
+      var labels = [{ v: true, t: "صح" }, { v: false, t: "غلط" }];
+      var buttons = labels.map(function (o) {
+        return optionButton("", o.t, function () {
+          if (st.answered) return;
+          st.answered = true;
+          st.picked = o.v;
+          saved.tf[item.n] = o.v ? 1 : 0;
+          persist();
+          applyTf(st);
+        });
+      });
+
+      buttons.forEach(function (b) { card.opts.appendChild(b); });
+      st.buttons = buttons;
+      tfState.push(st);
+      tfWrap.appendChild(card.art);
+
+      var was = saved.tf[item.n];
+      if (was === 0 || was === 1) {
+        st.answered = true;
+        st.picked = !!was;
+        applyTf(st);
+      }
+    });
+  }
+
+  /* ---------------- final report ---------------- */
+
+  function buildReport() {
+    var wrongMcq = mcqState.filter(function (s) { return s.item.a !== null && s.answered && !s.ok; });
+    var wrongTf = tfState.filter(function (s) { return s.answered && !s.ok; });
+    var unansweredMcq = mcqState.filter(function (s) { return s.item.a !== null && !s.answered; });
+    var unansweredTf = tfState.filter(function (s) { return !s.answered; });
+    var unanswered = unansweredMcq.length + unansweredTf.length;
+    var percent = Math.round((stats.correct / TOTAL) * 100);
+
+    var level = "محتاجة مراجعة";
+    if (percent >= 90) level = "ممتاز";
+    else if (percent >= 80) level = "جيد جدًا";
+    else if (percent >= 70) level = "جيد";
+    else if (percent >= 60) level = "مقبول";
+
+    var html = "";
+    var C = 2 * Math.PI * 42;
+    var offset = C * (1 - percent / 100);
+
+    html += '<div class="score-ring">';
+    html += '<div class="ring">';
+    html += '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    html += '<circle class="ring-bg" cx="50" cy="50" r="42"></circle>';
+    html += '<circle class="ring-fg" cx="50" cy="50" r="42" style="stroke-dasharray:' + C.toFixed(1) + ";stroke-dashoffset:" + offset.toFixed(1) + '"></circle>';
+    html += "</svg>";
+    html += "<b>" + percent + "<small>%</small></b></div>";
+    html += '<div class="sum">';
+    html += "<b>" + stats.correct + "</b> إجابة صحيحة من <b>" + TOTAL + "</b>";
+    html += "<br>خطأ: " + stats.wrong + " · لسه مجاوبتيش: " + unanswered;
+    html += '<span class="lvl">التقدير: ' + level + "</span>";
+    html += "</div></div>";
+
+    if (stats.wrong === 0 && unanswered === 0) {
+      html += '<div class="empty-note">مفيش ولا غلطة. الورقة كلها صح 👌</div>';
+    } else {
+      if (stats.wrong > 0) {
+        html += '<div class="wrongs"><h4>الأسئلة اللي غلطت فيها (' + stats.wrong + ")</h4>";
+
+        if (wrongMcq.length) {
+          html += '<div class="section-head" style="margin:4px 0 8px"><h3 style="font-size:13.5px">اختيار من متعدد</h3><span class="rule"></span></div>';
+          wrongMcq.forEach(function (s) {
+            var it = s.item;
+            html += '<div class="wrong-item">';
+            html += '<div class="wi-head"><span class="wi-num">' + it.n + "</span> اختيار من متعدد</div>";
+            html += '<p class="wi-q">' + esc(it.q) + "</p>";
+            html += '<div class="wi-line">إجابتك: <span class="yours">' + LETTERS[s.picked] + ". " + esc(it.opts[s.picked]) + "</span></div>";
+            html += '<div class="wi-line">الصحيح: <span class="right">' + LETTERS[it.a] + ". " + esc(it.opts[it.a]) + "</span></div>";
+            html += "</div>";
+          });
+        }
+
+        if (wrongTf.length) {
+          html += '<div class="section-head" style="margin:10px 0 8px"><h3 style="font-size:13.5px">صح وغلط</h3><span class="rule"></span></div>';
+          wrongTf.forEach(function (s) {
+            var it = s.item;
+            html += '<div class="wrong-item">';
+            html += '<div class="wi-head"><span class="wi-num">' + it.n + "</span> صح وغلط</div>";
+            html += '<p class="wi-q">' + esc(it.s) + "</p>";
+            html += '<div class="wi-line">إجابتك: <span class="yours">' + (s.picked ? "صح" : "غلط") + "</span></div>";
+            html += '<div class="wi-line">الصحيح: <span class="right">' + (it.a ? "صح" : "غلط") + "</span></div>";
+            html += "</div>";
+          });
+        }
+
+        html += "</div>";
+      }
+
+      if (unanswered > 0) {
+        html += '<div class="wrongs"><h4>أسئلة لسه مجاوبتيش عليها (' + unanswered + ")</h4>";
+        if (unansweredMcq.length) {
+          html += '<p class="wi-line" style="font-size:13.5px;line-height:1.9">اختيار من متعدد: ' +
+            ranges(unansweredMcq.map(function (s) { return s.item.n; })) + "</p>";
+        }
+        if (unansweredTf.length) {
+          html += '<p class="wi-line" style="font-size:13.5px;line-height:1.9">صح وغلط: ' +
+            ranges(unansweredTf.map(function (s) { return s.item.n; })) + "</p>";
+        }
+        html += "</div>";
+      }
+    }
+
+    html += '<button type="button" class="btn-restart" id="btn-restart">أعيدي الاختبار من الأول</button>';
+
+    resultBox.innerHTML = html;
+    resultBox.classList.add("show");
+    document.getElementById("btn-restart").addEventListener("click", restart);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function ranges(nums) {
+    var list = nums.slice().sort(function (a, b) { return a - b; });
+    var out = [];
+    var i = 0;
+    while (i < list.length) {
+      var j = i;
+      while (j + 1 < list.length && list[j + 1] === list[j] + 1) j++;
+      if (j - i >= 2) out.push(list[i] + " - " + list[j]);
+      else for (var k = i; k <= j; k++) out.push(String(list[k]));
+      i = j + 1;
+    }
+    return out.join("، ");
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function restart() {
+    stats = { answered: 0, correct: 0, wrong: 0 };
+    saved = { mcq: {}, tf: {} };
+    persist();
+    resultBox.classList.remove("show");
+    resultBox.innerHTML = "";
+    buildMcq();
+    buildTf();
+    refreshStats();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("hero-count-mcq").textContent = mcq.length + " سؤال";
+  document.getElementById("hero-count-tf").textContent = tf.length + " عبارة";
+  document.getElementById("hero-count-total").textContent = "المحسوب: " + TOTAL + " سؤال";
+  document.getElementById("tag-mcq").textContent = mcq.length + " سؤال";
+  document.getElementById("tag-tf").textContent = tf.length + " عبارة";
+
+  buildMcq();
+  buildTf();
+  refreshStats();
+
+  btnFinal.addEventListener("click", buildReport);
+  btnReset.addEventListener("click", function () {
+    if (window.confirm("تحبي تمسحي كل إجاباتك وتبدأي من الأول؟")) restart();
+  });
+})();
+</script>
+</body>
+</html>
