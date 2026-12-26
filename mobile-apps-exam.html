@@ -456,6 +456,7 @@ window.__QUIZ__ = {"title":"امتحان برمجة تطبيقات المحمو�
       if (parsed && typeof parsed === "object") {
         saved.mcq = parsed.mcq || {};
         saved.tf = parsed.tf || {};
+        saved.v = parsed.v;
       }
     }
   } catch (e) { saved = { mcq: {}, tf: {} }; }
